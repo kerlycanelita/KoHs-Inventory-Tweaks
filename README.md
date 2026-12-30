@@ -115,14 +115,13 @@ counts, in the packets your client really sends and whichever mod causes them, w
 hotbar change after a click of the same tick, the same slot twice in a row and two placements in one tick. The log says once
 what each part did, and when you leave a world, how many openings came ahead of their tick and why the others waited.
 
-## Inside the jar
+## Crystal Tweaks, if you want it
 
-| | What it is | In |
-| --- | --- | --- |
-| Herzium | The add-on above. | Every version |
-| [Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks) 2.8.0 | End crystals that always wait for the server, with your colours, glow, flash and sounds, and a practice world. | 1.21.11 to 26.3 |
+[Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks) is another KoHs mod, and it is optional: end crystals that always
+wait for the server, with your colours, glow, flash and sounds, and a practice world. Install it too, from 1.21.11 to 26.3, and
+its settings open from this window as well, under **Crystals**. There is none for 26.4 yet, and nothing here needs it.
 
-Both hang from KoHs Inventory Tweaks in Mod Menu. If you also keep Crystal Tweaks on its own, your copy runs.
+Herzium is the one that comes in the jar, and it hangs from KoHs Inventory Tweaks in Mod Menu.
 
 ## Install
 
@@ -131,16 +130,16 @@ Both hang from KoHs Inventory Tweaks in Mod Menu. If you also keep Crystal Tweak
 3. If you had **Herzium**, take its jar out: it is in here now. With both in the folder only this one runs, and the settings
    of the two are kept.
 
-| Minecraft | Jar | Java | Crystal Tweaks |
-| --- | --- | ---: | --- |
-| 26.4.1 | `kohs-inventory-tweaks-2.0.0+mc26.4.1.jar` | 25 | not yet |
-| 26.4 | `kohs-inventory-tweaks-2.0.0+mc26.4.jar` | 25 | not yet |
-| 26.3 | `kohs-inventory-tweaks-2.0.0+mc26.3.jar` | 25 | inside |
-| 26.2 | `kohs-inventory-tweaks-2.0.0+mc26.2.jar` | 25 | inside |
-| 26.1.2 | `kohs-inventory-tweaks-2.0.0+mc26.1.2.jar` | 25 | inside |
-| 26.1.1 | `kohs-inventory-tweaks-2.0.0+mc26.1.1.jar` | 25 | inside |
-| 26.1 | `kohs-inventory-tweaks-2.0.0+mc26.1.jar` | 25 | inside |
-| 1.21.11 | `kohs-inventory-tweaks-2.0.0+mc1.21.11.jar` | 21 | inside |
+| Minecraft | Jar | Java |
+| --- | --- | ---: |
+| 26.4.1 | `kohs-inventory-tweaks-2.0.1+mc26.4.1.jar` | 25 |
+| 26.4 | `kohs-inventory-tweaks-2.0.1+mc26.4.jar` | 25 |
+| 26.3 | `kohs-inventory-tweaks-2.0.1+mc26.3.jar` | 25 |
+| 26.2 | `kohs-inventory-tweaks-2.0.1+mc26.2.jar` | 25 |
+| 26.1.2 | `kohs-inventory-tweaks-2.0.1+mc26.1.2.jar` | 25 |
+| 26.1.1 | `kohs-inventory-tweaks-2.0.1+mc26.1.1.jar` | 25 |
+| 26.1 | `kohs-inventory-tweaks-2.0.1+mc26.1.jar` | 25 |
+| 1.21.11 | `kohs-inventory-tweaks-2.0.1+mc1.21.11.jar` | 21 |
 
 Open the settings with **Y**, or from [Mod Menu](https://modrinth.com/mod/modmenu). A short notice is shown once, before the
 title screen. The [wiki](docs/wiki/WIKI.md) explains every option, also [in Spanish](docs/wiki/WIKI_ES.md).
@@ -174,8 +173,7 @@ tools/build-versions.sh 26.2 26.3       # some of them
 tools/check-hooks.sh                    # every hook against each version of the game, without starting it
 ```
 
-Each jar lands in `version/<minecraft>/build/libs/`. 26.4 and 26.4.1 use Gradle 9.8 and Loom 1.19. Crystal Tweaks is read
-from its own repository beside this one, by its SHA-256 (`version/bundled.json`); `BUNDLE=false` leaves it out.
+Each jar lands in `version/<minecraft>/build/libs/`. 26.4 and 26.4.1 use Gradle 9.8 and Loom 1.19.
 
 `./gradlew check` runs, without Minecraft, the order of the hotbar (8.4 million assertions) and the layout of the settings
 at every window size from 320 by 240 up. The inventory is one tree written for 26.1; `inventory/port.py` writes the copy of

@@ -42,6 +42,7 @@
     "fabric-api": "*"
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "crystal_tweaks": "*"
   }
 }

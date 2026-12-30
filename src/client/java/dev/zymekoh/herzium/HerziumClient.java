@@ -1,6 +1,6 @@
 package dev.zymekoh.herzium;
 
-import dev.zymekoh.herzium.compat.BundledModule;
+import dev.zymekoh.herzium.compat.CompanionMod;
 import dev.zymekoh.herzium.compat.ExternalInputCompatibility;
 import dev.zymekoh.herzium.compat.KoHsiumIntegration;
 import dev.zymekoh.herzium.config.HerziumConfig;
@@ -12,15 +12,14 @@ public final class HerziumClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HerziumConfig.loadAsync();
-        StringBuilder modules = new StringBuilder();
-        for (BundledModule module : BundledModule.values()) {
-            if (module.present()) {
-                modules.append(modules.isEmpty() ? "" : ", ").append(module.name().toLowerCase(Locale.ROOT)).append(' ')
-                        .append(module.version()).append(module.inside() ? " (inside)" : " (its own jar)");
+        StringBuilder beside = new StringBuilder();
+        for (CompanionMod mod : CompanionMod.values()) {
+            if (mod.present()) {
+                beside.append(beside.isEmpty() ? "" : ", ").append(mod.name().toLowerCase(Locale.ROOT)).append(' ').append(mod.version());
             }
         }
-        Herzium.LOGGER.info("Herzium is inside: at the speed of light. The hotbar and the inventory are its business; with it: {}.",
-                modules.isEmpty() ? "nothing else" : modules);
+        Herzium.LOGGER.info("Herzium is inside: at the speed of light. The hotbar and the inventory are its business; beside it: {}.",
+                beside.isEmpty() ? "no other KoHs mod with a door here" : beside);
         Herzium.LOGGER.info(
                 "Priority Hotbar: Herzium order (last pressed key) is the default; it and Vanilla reversed change the real "
                         + "slot during Minecraft's own keybind pass. Clicks, cooldowns and packets keep their Vanilla paths.");

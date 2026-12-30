@@ -382,7 +382,7 @@ The effect runs only while the player inventory is open and only outside its pan
 
 ## Crystal Tweaks
 
-From 1.21.11 to 26.3 the jar has [Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks) inside: end crystals that always wait for the server, with your colours, glow, flash and sounds, and a practice world. **Crystals**, in the column on the left, opens its own window. If you also keep it as a mod of its own, your copy runs.
+[Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks) is another KoHs mod, and it is optional: end crystals that always wait for the server, with your colours, glow, flash and sounds, and a practice world. Install it too, from 1.21.11 to 26.3, and the column on the left gets **Crystals**, which opens its own window. Only 2.0.0 had it in the jar; if you used that one, install it apart and your settings are kept.
 
 ## Saving and files
 

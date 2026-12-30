@@ -1,6 +1,6 @@
 package dev.zymekoh.kohsinventorytweaks.screen;
 
-import dev.zymekoh.herzium.compat.BundledModule;
+import dev.zymekoh.herzium.compat.CompanionMod;
 import dev.zymekoh.herzium.gui.ModIconLoader;
 import dev.zymekoh.kohsinventorytweaks.compat.CompatibilityFeature;
 import dev.zymekoh.kohsinventorytweaks.compat.CompatibilityIssueManager;
@@ -22,8 +22,8 @@ enum BenchPart {
 	SPEED(Group.GAME, ZScene.LIGHT, null),
 	/** Which key wins and how the hotbar looks. */
 	HOTBAR(Group.GAME, ZScene.HOTBAR, null),
-	/** The other mod that comes inside, with a window of its own. */
-	CRYSTALS(Group.GAME, BundledModule.CRYSTALS),
+	/** Crystal Tweaks, for who has it too: a mod of its own, with a window of its own. */
+	CRYSTALS(Group.GAME, CompanionMod.CRYSTALS),
 	/** Where the pointer lands. */
 	POINTER(Group.INVENTORY, ZScene.CURSOR, CompatibilityFeature.CURSOR_LANDING),
 	/** How large it is. */
@@ -51,23 +51,23 @@ enum BenchPart {
 	final Group group;
 	final ZIcon icon;
 	/** The mod whose window this part opens; null for a part of this one. */
-	final @Nullable BundledModule module;
+	final @Nullable CompanionMod companion;
 	private final @Nullable CompatibilityFeature feature;
 
 	BenchPart(final Group group, final ZIcon icon, final @Nullable CompatibilityFeature feature) {
 		this.group = group;
 		this.icon = icon;
-		this.module = null;
+		this.companion = null;
 		this.feature = feature;
 	}
 
-	BenchPart(final Group group, final BundledModule module) {
+	BenchPart(final Group group, final CompanionMod companion) {
 		this.group = group;
-		this.module = module;
+		this.companion = companion;
 		this.feature = null;
 		// The icon it has in the list of mods.
 		this.icon = (graphics, x, y, size, energy) -> {
-			Identifier picture = ModIconLoader.iconFor(module.modId());
+			Identifier picture = ModIconLoader.iconFor(companion.modId());
 			if (picture == null) {
 				ZScene.TWEAKS.draw(graphics, x, y, size, energy);
 				return;
@@ -81,9 +81,9 @@ enum BenchPart {
 		return Component.translatable("screen.kohs_inventory_tweaks.bench.part." + this.name().toLowerCase(Locale.ROOT));
 	}
 
-	/** Whether this build has it at all: a mod that is not inside has no door. */
+	/** Whether it is here at all: a mod that is not installed has no door. */
 	boolean exists() {
-		return this.module == null || this.module.present();
+		return this.companion == null || this.companion.present();
 	}
 
 	/** Whether another mod keeps this part from working here; the issues list says which one. */

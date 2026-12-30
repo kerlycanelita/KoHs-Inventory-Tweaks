@@ -554,7 +554,7 @@ def hitting(f):
 
 
 def hugging(f):
-    """Crystal Tweaks inside: the crystal goes up and down over its obsidian, and she would take it home."""
+    """Works with Crystal Tweaks, who has it: the crystal goes up and down over its obsidian, and she would take it home."""
     f.slots()
     i = f.index % 13
     f.item(cube("obsidian", "obsidian"), 4 + 18, 21)
@@ -672,7 +672,7 @@ def cards(takes):
         Card("pointer", ("Where you", "point"), pouncing, of("pointer"), frames=28, crop=slots, at=(74, 1.5)),
         Card("menu", ("Your inventory", "is the menu"), posing, cuts("menu", 5), frames=36, still=True, crop=table, at=(78, 1.5), dot=5),
         Card("looks", ("Your shape,", "your colours"), painting, cuts("looks", 12, (0,)), frames=33, still=True, at=(72, 1.5)),
-        Card("inside", ("Crystal Tweaks", "inside"), hugging, of("inside"), frames=26, at=(76, None), dot=5),
+        Card("crystals", ("Works with", "Crystal Tweaks"), hugging, of("inside"), frames=26, at=(76, None), dot=5),
         Card("tested", ("Broken on", "purpose"), breaking, of("tested"), frames=32, at=(78, 1.5)),
         Card("versions", ("Versions",), sleeping, [], frames=32, at=(74, 24), drawn=listed(takes / "F_speed_00.png")),
         Card("thanks", ("Found", "a bug?"), chasing, of("thanks"), frames=28, crop=(94, 116, 1442, 836), at=(78, 1.5)),

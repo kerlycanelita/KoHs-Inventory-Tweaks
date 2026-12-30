@@ -1,6 +1,6 @@
 package dev.zymekoh.kohsinventorytweaks.screen;
 
-import dev.zymekoh.herzium.compat.BundledModule;
+import dev.zymekoh.herzium.compat.CompanionMod;
 import dev.zymekoh.herzium.config.HerziumConfig.Feature;
 import dev.zymekoh.herzium.input.HotbarOrder;
 import dev.zymekoh.herzium.input.HotbarOrderController;
@@ -54,7 +54,7 @@ final class BenchCatalogue {
 		}
 		switch (part) {
 			case SPEED -> speed(rows, bench);
-			case CRYSTALS -> module(rows, bench, part.module);
+			case CRYSTALS -> companion(rows, bench, part.companion);
 			case POINTER -> pointer(rows, bench);
 			case SIZE -> size(rows, bench);
 			case COLOURS -> colours(rows, bench);
@@ -134,10 +134,10 @@ final class BenchCatalogue {
 		return toggle(bench, feature.key(), depth, c -> c.herzium.on(feature), (c, on) -> c.herzium = c.herzium.with(feature, on));
 	}
 
-	/** A mod that comes inside: its own window has its options, and this is the door the search finds. */
-	private static void module(final List<BenchRow> rows, final BenchScreen bench, final BundledModule module) {
-		rows.add(new BenchRow.Action(bench, module.key(), 0, () -> Component.translatable(KEY + "advanced.open"), () -> bench.show(module.open(bench))));
-		rows.add(new BenchRow.Note(bench, 1, false, () -> Component.translatable(module.inside() ? "herzium.module.inside" : "herzium.module.apart", module.version())));
+	/** Another KoHs mod that is installed too: its own window has its options, and this is the door the search finds. */
+	private static void companion(final List<BenchRow> rows, final BenchScreen bench, final CompanionMod mod) {
+		rows.add(new BenchRow.Action(bench, mod.key(), 0, () -> Component.translatable(KEY + "advanced.open"), () -> bench.show(mod.open(bench))));
+		rows.add(new BenchRow.Note(bench, 1, false, () -> Component.translatable("herzium.module.apart", mod.version())));
 	}
 
 	/** Why the last press of the inventory key opened when it did; null before the first one. */

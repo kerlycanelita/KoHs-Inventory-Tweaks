@@ -374,7 +374,7 @@ El efecto se ejecuta únicamente mientras el inventario del jugador está abiert
 
 ## Crystal Tweaks
 
-De la 1.21.11 a la 26.3 el jar lleva dentro [Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks): cristales del End que siempre esperan al servidor, con tus colores, brillo, destello y sonidos, y un mundo de práctica. **Cristales**, en la columna de la izquierda, abre su propia ventana. Si además lo tienes como mod aparte, corre tu copia.
+[Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks) es otro mod de KoHs, y es opcional: cristales del End que siempre esperan al servidor, con tus colores, brillo, destello y sonidos, y un mundo de práctica. Si lo instalas también, de la 1.21.11 a la 26.3, en la columna de la izquierda aparece **Cristales**, que abre su propia ventana. Solo la 2.0.0 lo llevaba dentro del jar; si usabas ese, instálalo aparte y conservas tus ajustes.
 
 ## Guardado y archivos
 

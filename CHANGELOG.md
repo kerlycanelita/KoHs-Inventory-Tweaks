@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.1 — Minecraft 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 and 1.21.11
+
+**Crystal Tweaks is no longer in the jar.** 2.0.0 had it inside up to 26.3. It is a mod of its own and it is optional: if you
+want it, install it too, [from its page](https://modrinth.com/mod/kohs-crystal-tweaks). Its settings then open from this window as
+well, under **Crystals**. If you used the one that came inside, install it apart and your settings are kept.
+
+The rest of the mod is the one of 2.0.0. The jars up to 26.3 go from 4.65 to 3.16 MB.
+
 ## 2.0.0 — Minecraft 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 and 1.21.11
 
 **Herzium is inside, and the settings are your own inventory.** Herzium was the KoHs mod for the hotbar. It is an add-on

@@ -21,7 +21,7 @@
 
 | Setting | Value |
 | --- | --- |
-| Mod version | `2.0.0`, with `+mc<version>` in each jar |
+| Mod version | `2.0.1`, with `+mc<version>` in each jar |
 | Minecraft | 1.21.11 to 26.4.1, one jar for each |
 | Loader | Fabric 0.19.3; 0.20.1 for 26.4 |
 | JDK | 25; Gradle fetches Java 21 for 1.21.11 |

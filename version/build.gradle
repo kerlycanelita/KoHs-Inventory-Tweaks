@@ -203,7 +203,7 @@ jar {
     }
 }
 
-// Herzium's name and icon, and Crystal Tweaks, inside the jar.
+// Herzium's name and icon, inside the jar.
 ext.bundleTarget = targetMinecraft
 apply from: 'inventory.gradle'
 apply from: 'bundle.gradle'

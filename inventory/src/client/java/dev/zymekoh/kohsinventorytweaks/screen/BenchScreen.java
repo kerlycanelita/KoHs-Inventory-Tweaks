@@ -350,8 +350,8 @@ public final class BenchScreen extends Screen implements BenchRow.Bench, ZMascot
 			this.show(new KohsScreen(this));
 			return;
 		}
-		if (next.module != null) {
-			this.show(next.module.open(this));
+		if (next.companion != null) {
+			this.show(next.companion.open(this));
 			return;
 		}
 		if (!next.open()) {
@@ -623,7 +623,7 @@ public final class BenchScreen extends Screen implements BenchRow.Bench, ZMascot
 				int color = !each.available() || !each.open() ? ZTheme.TEXT_DISABLED : ZTheme.mix(ZTheme.TEXT_MUTED, ZTheme.TEXT, light);
 				graphics.text(this.font, BenchRow.cut(this.font, each.title().getString(), cell.width() - icon - 14), iconX + icon + 5,
 					cell.y() + (cell.height() - 8) / 2 + 1, color, false);
-				if (each.module != null) {
+				if (each.companion != null) {
 					// A window of its own opens behind this one.
 					int slide = Math.round(2.0F * light);
 					graphics.blitSprite(RenderPipelines.GUI_TEXTURED, lit ? FORWARD_LIT : FORWARD, cell.right() - 15 + slide, cell.y() + (cell.height() - 6) / 2, 11, 6);
@@ -1404,7 +1404,7 @@ public final class BenchScreen extends Screen implements BenchRow.Bench, ZMascot
 		do {
 			index = Math.floorMod(index + direction, this.parts.size());
 			next = this.parts.get(index);
-		} while (next == BenchPart.KOHS || next.module != null || !next.open());
+		} while (next == BenchPart.KOHS || next.companion != null || !next.open());
 		this.open(next, null);
 	}
 
