@@ -59,9 +59,9 @@ Press two keys in the same instant and Minecraft keeps the highest slot, whichev
 
 After any window closes, Minecraft ignores your attack button for a whole tick, and keeps ignoring it while you hold it. That is the hit you lose after moving a totem. Here it goes out on the next tick.
 
-<img src="https://cdn.modrinth.com/data/cached_images/3fccb88cfba44bb171aceeb26d951d07092e59d2.webp" alt="Crystal Tweaks inside" width="100%">
+<img src="https://cdn.modrinth.com/data/cached_images/415b4293a11c46b56acd9b84f9e751ffbba763fe.webp" alt="Works with Crystal Tweaks" width="100%">
 
-**[Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks)** comes in the jar too, from 1.21.11 to 26.3, with its own door in the window: end crystals that always wait for the server, with your colours, glow and sounds, and a practice world. If you also keep it apart, your copy runs.
+**[Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks)** is another KoHs mod, and it is optional: end crystals that always wait for the server, with your colours, glow and sounds, and a practice world. Install it too, from 1.21.11 to 26.3, and its settings open from this window as well.
 
 <img src="https://cdn.modrinth.com/data/cached_images/2c117bb2ec38bd75db2b500eea6bae9248249e3b.webp" alt="Broken on purpose" width="100%">
 
