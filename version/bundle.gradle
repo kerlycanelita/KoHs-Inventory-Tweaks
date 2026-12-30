@@ -1,0 +1,132 @@
+// What comes inside the jar of KoHs Inventory Tweaks, as Fabric Loader's nested mods:
+//
+//   kohs_herzium    The add-on's face: its name, its icon and its place under KoHs Inventory Tweaks in the list of mods. Its
+//                   code is compiled with the rest (src/ and inventory/ share one jar), and it is the main mod that
+//                   "provides" herzium: the mods that ask for it find it, and an older Herzium left in the folder gives way.
+//                   Were the id "herzium" itself in here, a folder with the old jars of both mods would load those two
+//                   and leave this one out without a word: Fabric Loader puts what is in the folder before what is nested.
+//   crystal_tweaks  A whole mod with the code and the tests it already has. A player who also keeps it on its own runs
+//                   that copy, whichever version it is; asking for a version here would bring the same trouble.
+//
+//   version/bundled.json   which jar of each whole mod goes with each Minecraft version, by SHA-256. A jar that does
+//                          not match stops the build: the bundle is only ever made of the files that were tested.
+//   -Pbundle=false         without the whole mods (what the speed lab measures).
+//
+// Applied by the three builds (the root one, version/ and version/official26) with targetMinecraft in ext.bundleTarget.
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.util.zip.CRC32
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+def repo = projectDir
+while (!new File(repo, 'CHANGELOG.md').exists()) {
+    repo = repo.parentFile
+}
+def lockFile = new File(repo, 'version/bundled.json')
+def wanted = (findProperty('bundle') ?: 'true').toString() == 'true'
+def target = ext.bundleTarget.toString()
+def modules = wanted ? (new JsonSlurper().parse(lockFile).targets[target] ?: []) : []
+def nested = layout.buildDirectory.dir('bundle')
+def siblings = repo.parentFile
+def principal = 'kohs_inventory_tweaks'
+def number = project.version.toString()
+def addOn = "herzium-${number.replace('+', '_')}.jar".toString()
+def addOnIcon = new File(repo, 'version/herzium/icon.png')
+def licence = new File(repo, 'LICENSE')
+def addOnMetadata = [
+        schemaVersion: 1,
+        id           : 'kohs_herzium',
+        version      : number,
+        name         : 'Herzium',
+        description  : 'At the speed of light. Your hotbar and your inventory stop waiting for the game tick: the slot you press shows on the next frame, and the inventory opens on the key. It comes inside KoHs Inventory Tweaks.',
+        authors      : ['zymekoh'],
+        icon         : 'assets/herzium/icon.png',
+        license      : 'MIT',
+        contact      : [homepage: 'https://modrinth.com/mod/kohs-inv-cursor', sources: 'https://github.com/kerlycanelita/KoHs-Inventory-Tweaks',
+                        issues  : 'https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/issues'],
+        environment  : 'client',
+        depends      : [(principal): '*'],
+        custom       : [modmenu: [parent: principal]]
+]
+
+// Fixed times and a fixed order: the same sources give the same jar, to the byte.
+def write = { ZipOutputStream out, String name, byte[] bytes, boolean stored ->
+    def entry = new ZipEntry(name)
+    entry.time = 318211200000L // 1980-02-01, as Gradle's reproducible archives
+    if (stored) {
+        entry.method = ZipEntry.STORED
+        entry.size = entry.compressedSize = bytes.length
+        def crc = new CRC32()
+        crc.update(bytes)
+        entry.crc = crc.value
+    }
+    out.putNextEntry(entry)
+    out.write(bytes)
+    out.closeEntry()
+}
+
+tasks.register('prepareBundle') {
+    description = 'Writes the add-on, checks each whole mod against version/bundled.json and lists them all under KoHs Inventory Tweaks in Mod Menu.'
+    inputs.file(lockFile)
+    inputs.files(addOnIcon, licence)
+    inputs.property('addOn', JsonOutput.toJson(addOnMetadata))
+    inputs.property('modules', modules.collect { it.file + it.sha256 }.join(';'))
+    inputs.files(modules.collect { new File(siblings, it.path) })
+    outputs.dir(nested)
+    doLast {
+        def folder = nested.get().asFile
+        folder.deleteDir()
+        folder.mkdirs()
+        new ZipOutputStream(new FileOutputStream(new File(folder, addOn))).withCloseable { out ->
+            write(out, 'fabric.mod.json', JsonOutput.prettyPrint(JsonOutput.toJson(addOnMetadata)).getBytes('UTF-8'), false)
+            write(out, 'LICENSE_herzium', licence.bytes, false)
+            write(out, 'assets/herzium/icon.png', addOnIcon.bytes, false)
+        }
+        modules.each { module ->
+            def source = new File(siblings, module.path)
+            if (!source.exists()) {
+                throw new GradleException("Bundle: ${module.id} is missing at ${source}")
+            }
+            def hash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (hash != module.sha256) {
+                throw new GradleException("Bundle: ${source.name} is not the file version/bundled.json names (${hash})")
+            }
+            // Same jar, with KoHs Inventory Tweaks as its parent in Mod Menu.
+            new ZipFile(source).withCloseable { zip ->
+                new ZipOutputStream(new FileOutputStream(new File(folder, module.file))).withCloseable { out ->
+                    zip.entries().each { entry ->
+                        byte[] bytes = zip.getInputStream(entry).bytes
+                        if (entry.name == 'fabric.mod.json') {
+                            def json = new JsonSlurper().parse(bytes)
+                            json.custom = (json.custom ?: [:]) + [modmenu: ((json.custom?.modmenu ?: [:]) + [parent: principal])]
+                            bytes = JsonOutput.prettyPrint(JsonOutput.toJson(json)).getBytes('UTF-8')
+                        }
+                        // Loader reads jars inside jars; stored entries are read without unpacking twice.
+                        write(out, entry.name, bytes, entry.name.endsWith('.jar'))
+                    }
+                }
+            }
+        }
+    }
+}
+
+// In 1.21.x the plain jar is what remapJar reads, and it keeps every file that is not a class as it is.
+tasks.named('jar') {
+    dependsOn 'prepareBundle'
+    from(nested) {
+        into 'META-INF/jars'
+    }
+}
+tasks.named('processResources') {
+    inputs.property('nested', ([addOn] + modules.collect { it.file }).join(';'))
+    doLast {
+        def file = new File(destinationDir, 'fabric.mod.json')
+        def json = new JsonSlurper().parse(file)
+        json.jars = ([addOn] + modules.collect { it.file }).collect { [file: "META-INF/jars/${it}".toString()] }
+        file.setText(JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n', 'UTF-8')
+    }
+}

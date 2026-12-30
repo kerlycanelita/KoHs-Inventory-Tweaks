@@ -4,7 +4,7 @@
 
 # KoHs Inventory Tweaks Wiki
 
-This guide applies to **KoHs Inventory Tweaks 1.4.x for Minecraft 26.3, 26.2, 26.1.2, 26.1.1, 26.1, and 1.21.11**. The mod is the successor to **KoHs Inv Cursor**.
+This guide applies to **KoHs Inventory Tweaks 2.0.x for Minecraft 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1, and 1.21.11**. The mod is the successor to **KoHs Inv Cursor**, and since 2.0.0 it has **Herzium** inside.
 
 Since 26 September 2026 the mod supports Minecraft 1.21.11 and later. The 1.21.10 builds stay downloadable on Modrinth as archived versions but no longer receive fixes.
 
@@ -14,7 +14,8 @@ Since 26 September 2026 the mod supports Minecraft 1.21.11 and later. The 1.21.1
 - [Opening the configuration menu](#opening-the-configuration-menu)
 - [Main interface](#main-interface)
 - [Cursor Landing](#cursor-landing)
-- [Inventory Tweaks](#inventory-tweaks)
+- [Speed: Herzium and the inventory](#speed-herzium-and-the-inventory)
+- [The order of the hotbar](#the-order-of-the-hotbar)
 - [Customization](#customization)
 - [Custom backgrounds](#custom-backgrounds)
 - [GUI Scaler](#gui-scaler)
@@ -22,18 +23,21 @@ Since 26 September 2026 the mod supports Minecraft 1.21.11 and later. The 1.21.1
 - [Next Gen KoHs Inventories](#next-gen-kohs-inventories)
 - [Resource packs](#resource-packs)
 - [Player Visibility](#player-visibility)
+- [Crystal Tweaks](#crystal-tweaks)
 - [Saving and files](#saving-and-files)
 - [Troubleshooting](#troubleshooting)
 
 ## Requirements
 
-- Minecraft Java Edition 26.3, 26.2, 26.1.2, 26.1.1, 26.1, or 1.21.11.
-- Fabric Loader 0.19.3 or newer.
+- Minecraft Java Edition 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1, or 1.21.11.
+- Fabric Loader 0.19.3 or newer; 0.20 or newer on 26.4.
 - Fabric API matching the selected Minecraft version.
 - Java 25 or newer for Minecraft 26.x; Java 21 or newer for Minecraft 1.21.11.
 - Mod Menu is optional but recommended for convenient access to the configuration menu.
 
 KoHs Inventory Tweaks is client-side only. Vanilla servers do not need to install it.
+
+If you had **Herzium** as a mod of its own, take its jar out of the `mods` folder: it is in here now. With both there only this one runs, and the settings of the two are kept.
 
 The interface is available in English, Spanish and Russian, including pre-reform Russian. Minecraft's language setting chooses it.
 
@@ -41,25 +45,36 @@ The interface is available in English, Spanish and Russian, including pre-reform
 
 1. Join a world or server.
 2. Press **Y**, the default configuration-menu key.
-3. You can rebind it from the mod's main screen or Minecraft's Controls menu.
+3. You can rebind it under **More** or in Minecraft's Controls menu.
 
 If Mod Menu is installed, you can also use **Mods → KoHs Inventory Tweaks → Configure**.
 
-The configuration screen cannot be opened from Minecraft's title screen. A notice is shown instead because the previews require an active player, item models, and loaded resource packs.
+From the title screen it opens too, through Mod Menu. The parts drawn with your items or over the world (**Shape**, **Colours**, **Background**, **Items**, **Players** and **Around it**) wait until you are in one.
 
 ## Main interface
 
-The player's real inventory is displayed in the center. Features are divided between two scrollable panels:
+Your own inventory stands in the middle and it is the menu. Touch a part of it and its options come out on the right:
 
-- **Behavior:** Cursor Landing and Inventory Tweaks.
-- **Appearance:** Customization, Item Highlighter, GUI Scaler, and Next Gen KoHs Inventories.
+| Touch | Opens |
+| --- | --- |
+| The frame or the slots | **Colours** |
+| The world around it | **Background** |
+| The lower right corner | **Size** |
+| Your player | **Players** |
+| The hotbar | **Hotbar** |
+| The crafting grid | **Speed** |
+| The armour | **Items** |
+| The green book | **Speed**, on Hide recipe book |
 
-The selector at the bottom chooses the base inventory texture:
+The same parts, and the ones that have no place on the inventory (**Pointer**, **Shape**, **Crystals**, **Around it**, **More** and **KoHs**), are in the column on the left. It works the other way too: with the pointer on an option, the place it is about lights up on the inventory.
 
-- **Applied:** uses the texture supplied by the active resource packs.
-- **Vanilla:** uses Minecraft's original bundled inventory texture.
+- Every change is seen at once and written at once: there is nothing to save. The arrows at the top, or `Ctrl+Z` and `Ctrl+Y`, take changes back and forth.
+- A small rune beside an option says it is not as it came. Touch the rune to return it, or **Reset** to return the whole part.
+- Hold the eye at the top to see how Vanilla would look.
+- Type anywhere to look an option up by its name or by what it does.
+- By keyboard: up and down walk the options, left and right change them, Enter presses them and Tab goes to the next part.
 
-The mod's colors and backgrounds are composed over the selected source. Changing this option also refreshes every preview.
+What each option does is written under it when there is room, and in one fixed place of the panel, or beside the option, when there is not.
 
 ## Cursor Landing
 
@@ -67,48 +82,56 @@ Cursor Landing lets you select the exact point where the pointer appears when a 
 
 ### Setting a position
 
-1. Open **Cursor Landing**.
-2. Select Inventory, Chest, Shulker Box, Ender Chest, or Barrel.
-3. For Chest, choose **×1** or **×2** to distinguish single and double chests.
-4. Click the desired position inside the preview.
-5. Select **Save & Exit**.
+1. Open **Pointer**.
+2. Under the picture, choose the inventory, the chest, the double chest, the Shulker Box, the Ender Chest or the barrel.
+3. Click or drag on the picture: the cross goes where you put it. Two lines cross the whole picture while you hold it, to line it up with the slots.
 
 Coordinates are stored in normalized form, allowing them to adapt to the window size and GUI scale.
 
 ### Enabling or disabling containers
 
-Chest, Shulker Box, Ender Chest, and Barrel have independent switches. When one is disabled, that container keeps vanilla cursor behavior even if a saved position exists.
+Every container has its own switch, **Its own landing point**. When it is off, that container keeps vanilla cursor behavior even if a saved position exists.
 
-**Reset All** removes every saved position and re-enables the containers. If you press **Esc** while unsaved changes exist, the mod warns you before discarding them.
+**Back to the centre** forgets the point of the one on the picture, and **Reset** those of all of them.
 
-## Inventory Tweaks
+## Speed: Herzium and the inventory
 
-The page has Super Fast Inventory with its sub-option, Center Mouse Fix, Leave with movement keys, Steady inventory, Hide recipe book, Reduce inventory visual motion and the mascot. Each shows only its name; hover it to read what it does. A few Minecraft bugs are fixed with no switch at all (see Always-on fixes).
+**Speed** is a crafting table. Its ingredients are the switches of this section, and what comes out of it is Herzium: the hotbar and the inventory without the wait. Point at an ingredient and the table acts it out in slow motion, with Herzium and without it. Press your hotbar keys there and it says how many milliseconds each one took to reach the screen, and how many Minecraft's tick would have taken.
 
-### Center Mouse Fix
+Minecraft runs 20 ticks a second and reads your keys in them, so what a key does is seen up to 50 ms later. None of these switches makes a tick come sooner, and nothing is sent before Minecraft would send it.
 
-Vanilla centres the pointer when the inventory opens, but GLFW can restore it to a stale position instead, for example after the window was resized while the mouse was captured. Center Mouse Fix checks the position once, right after Minecraft releases the mouse, and corrects it only when it is not where the opening asked for. A Cursor Landing position takes priority over the centre.
+### The hotbar
 
-That check is the only time it moves the pointer. Movement you make while the screen is opening, such as heading for a totem, is left to you, and it never recenters while you move. Since 1.3.0 it does the same in chests, Ender Chests, barrels, furnaces and every other container opened from the game.
+| Switch | What it does |
+| --- | --- |
+| **Hotbar preview** | The hotbar, the hand and the item's name show the key you pressed on the next frame. Only drawing: the real slot changes in the tick. |
+| **Preview recovery** | If the preview and the game ever disagree about the slot, the preview stops, and with this it comes back after three seconds. |
+| **Offhand swap preview** | The swap is drawn at once, not one ping later. If the server has not confirmed it in half a second, the screen shows the real items again. |
+| **No equip dip** | Items appear in the hand at once, without the lowering and raising. |
+| **Combat items too** | The same for swords, axes, maces and the other combat items. Off in a fresh install: that animation is how Minecraft shows the attack recharging. |
+| **First hit after a window** | Minecraft ignores the attack button until a whole tick after any window closes, and keeps ignoring it while you hold it. That hit goes out on the next tick. |
+| **Smooth attack indicator** | It moves on every frame inside the tick, and never shows more charge than the hit would have. |
+| **Slot pop** | The item of the slot you choose makes the small bounce of an item that arrives. |
 
 ### Super Fast Inventory
 
-When enabled, a physical inventory-key press, or a mouse button remapped to Inventory, opens the ordinary local `InventoryScreen` immediately instead of waiting for the next client tick (up to 50 ms). It consumes only the inventory click Vanilla just queued, so the next tick does not open a second screen.
+The inventory comes on the next frame after its key, or after a mouse button bound to it, instead of on the next tick. It does so in a fight too: with a hotbar key, a click, a raised shield or a dig in the same tick, the window comes at once and the tick then does what it had to do, in Minecraft's own order.
 
-It still waits for the tick when opening early would change what Vanilla does:
+It still waits for the tick when opening early would change what Minecraft does:
 
-- a key Vanilla handles before the inventory is pending: hotbar slots, perspective, smooth camera, social interactions and hotbar save/load (on 26.1 and later also the HUD toggle, and on 26.2 chat, commands and advancements);
-- an attack or item use is pending, because Vanilla still runs them after the opening;
-- an item is in use (shield, bow, food) or a block is being broken, which the tick-time opening ends;
-- the window is not active, or several inventory presses are queued.
+- another key that Minecraft takes before the inventory was pressed in the same instant: perspective, smooth camera, social interactions and the saved hotbars of Creative (on 26.1 and later also the one that hides the HUD, and on 26.2 and later chat, commands and advancements);
+- a key of another mod was pressed in the same instant, or shares the inventory key;
+- the window is not active.
 
-A pending offhand swap, drop or pick-block click does not make it wait: Vanilla discards those itself when the inventory opens in that tick. The line under the option names the reason whenever an opening waited.
+The line under the option says why whenever an opening waited, and the log counts them when you leave a world.
 
-Only the screen is early. Vanilla opens the inventory inside a tick, and that tick tells the server you released your keys and stopped sprinting before any click can follow. So what you do in an inventory that opened early is not sent early: keys, clicks and the wheel made before its tick has run are kept until that tick has run and then handled in the same order and with the same rhythm, on the slot that was under the pointer when you made them. The server receives the packet order a Vanilla client sends, and never a container click from a player it still sees sprinting or holding a movement key, which is what inventory anti-cheat checks look for. Versions up to 1.2.0 sent those clicks at once; update to 1.2.1 or later.
+Only the screen is early. What you do in it before its tick has run is kept until it has, and then handled in the same order and with the same rhythm, on the slot that was under the pointer when you did it. The server receives the packet order a Vanilla client sends, and never a container click from a player it still sees sprinting or holding a movement key.
 
-Server-controlled openings stay on Vanilla's tick and packet path. Packet types, payloads, slot validation and action handlers are Vanilla's.
+Openings controlled by the server stay on Minecraft's path. Holding the inventory key never opens and closes the screen over and over.
 
-Two behaviors that used to be separate options are always on: early opening while a mouse button is held, and one toggle per key press, so holding the inventory key never opens and closes the screen repeatedly. Recipe search keeps normal typing.
+### Shortcuts where the pointer is
+
+F, 1-9, Q and Ctrl+Q act on the slot that is under the pointer when you press them, in your inventory and in every container. Minecraft uses the slot of the last frame, which after a fast movement is another one. From 26.4 Minecraft does it by itself and there is no switch.
 
 ### Leave with movement keys
 
@@ -129,6 +152,8 @@ Off by default. Removes the green recipe book button and keeps the book shut in 
 These fix Minecraft bugs and have no switch:
 
 - Double clicks no longer linger: a third quick click places the stack it collected, a place followed by a shift-click moves one stack, a drag started by a double click spreads the items, and a double click released over another slot does not collect there.
+- A quick drag goes over every slot between two frames, also at few frames a second.
+- A container closed while its last clicks were still on their way to the server leaves no items that are not there.
 - Holding F or a number key over a slot swaps it once instead of back and forth at the key-repeat rate. The drop key still repeats.
 - The inventory and drop keys bound to mouse buttons close containers and drop items as their keyboard bindings do.
 - The player in the inventory moves as smoothly as in the world.
@@ -140,11 +165,28 @@ Reduces cosmetic motion: recipe-button bounce, item return motion, enchanting-bo
 
 Versions before 1.0.12 called this option **Remove absolutely all inventory animations**; the saved setting carries over. It does not alter server logic, item ownership or container transactions.
 
+### Measured
+
+- **Response meter** shows in the corner of the HUD how long your last hotbar key took to reach the screen and the tick.
+- **Tick shape monitor** counts, in the packets your client sends and whichever mod causes them, what a server can tell from Minecraft: a hotbar change after a click of the same tick, the same slot twice in a row and two placements in one tick. The first two must stay at 0.
+
+## The order of the hotbar
+
+Under **Hotbar**, **Which key wins**. Several hotbar keys can arrive in one tick, and only one slot can win:
+
+| Order | Which slot wins | 9 and then 1 |
+| --- | --- | --- |
+| **Last key** (default) | The one you pressed last | 1 |
+| **Vanilla** | The highest | 9 |
+| **Lowest** | The lowest | 1 |
+
+This changes the real slot, so a server sees another one than Minecraft would have sent: follow its rules, and choose **Vanilla** to keep Minecraft's order. With **Last key**, each click also goes with the item of its own key. A click can wait a tick; none is sent sooner and none is created.
+
 ## Customization
 
-Before entering Customization, the mod warns that these settings affect every supported inventory and container screen.
+The colours are under **Colours**, the picture and the darkness under **Background**, and the tabs, tooltips and buttons under **Around it**. They go on every supported inventory and container screen.
 
-The preview appears on the left. Use its left and right arrows to cycle through:
+The arrows under the picture, or the wheel over it, cycle through:
 
 - Inventory.
 - Single Chest.
@@ -173,7 +215,7 @@ This layer changes the slot's appearance without recoloring the item model insid
 
 ### Inventory backdrop
 
-The **Outside darkness** slider controls the dark overlay rendered behind inventory screens:
+**Darkness behind it**, under **Background**, controls the dark overlay rendered behind inventory screens. The world you are in shows behind the picture, as dark as it will be:
 
 - **0** keeps the world behind the inventory clear.
 - Higher values progressively darken the area outside the inventory.
@@ -184,7 +226,7 @@ The **Outside darkness** slider controls the dark overlay rendered behind invent
 
 ### Tabs, tooltips and buttons
 
-This page carries the inventory's look to the parts around it.
+**Around it** carries the inventory's look to the parts around it.
 
 - **Tabs:** **Match all** gives the creative tabs, recipe book tabs, scrollbars (with Fabric's page arrows) and effect panels the inventory's colour and background image. **Match colour** gives them only its colour, **Custom** a colour and opacity of your own, and **Vanilla** leaves them alone. A switch for each part decides which ones follow.
 - **Item tooltips** (on by default): the box and frame behind item tooltips follow a customized inventory, or your own colours. Items with a tooltip style of their own keep it, and text colours never change, because they tell rarity and enchantments apart. **In every menu** also themes tooltips outside containers.
@@ -218,14 +260,13 @@ The **Background opacity** slider affects only the custom background.
 
 ## GUI Scaler
 
-GUI Scaler changes the player's inventory without changing Minecraft's global GUI scale or the HUD hotbar. Its **Affect Containers** screen can apply the same selected scale to single chests, double chests, Shulker Boxes, barrels, and Ender Chests.
+GUI Scaler changes the player's inventory without changing Minecraft's global GUI scale or the HUD hotbar. It can apply the same scale to single chests, double chests, Shulker Boxes, barrels, and Ender Chests.
 
-1. Open **GUI Scaler**.
-2. Read and accept the warning. You may select **Do Not Show Again**.
-3. Enable the switch at the top.
-4. Adjust the vertical slider between **65% and 315%**. A fresh installation and Reset start at **200%**.
+1. Open **Size**. The picture is your window in small, with the inventory as large in it as it will be.
+2. Pull the corner of the inventory, or use the slider, between **65% and 315%**. A fresh installation and Reset start at **200%**.
+3. **See it at real size** shows it over the world with a slider beside it.
 
-Use **Affect Containers** to preview each supported container. When its switch is disabled, the preview remains at vanilla 100%. When enabled, the preview and real supported containers use the selected inventory scale. This switch is enabled by default on a new installation and can be disabled at any time.
+**Use inventory scale for all containers** gives the supported containers the same size, and is on by default. With **Per-container scale profiles** each one has its own: choose it under the picture and pull its corner.
 
 The inventory, slots, items, text, and player model scale as one unit while remaining in their vanilla-relative positions. The effective maximum is automatically reduced when the game window or recipe book does not leave enough space.
 
@@ -235,10 +276,10 @@ When the main scaler is disabled, the inventory and supported containers follow 
 
 ### Adding an item
 
-1. Open **Item Highlighter**.
-2. Use the vanilla item catalog search field.
-3. Click an item. It moves to the left panel using its currently active render.
-4. Click the item in the left panel to open its editor.
+1. Open **Items**.
+2. Touch an item of your inventory: it stands out at once and its colours come out beside it.
+3. For an item you do not have on you, open **Every item in the game**, which has a search.
+4. Touch an item of the list to change how it stands out, or to stop it.
 
 Up to 256 different items can be stored.
 
@@ -268,9 +309,9 @@ Detection uses the hovered slot calculated by Minecraft before slots are rendere
 
 ## Next Gen KoHs Inventories
 
-These inventories move your slots around the screen. Before the page opens, a warning reminds you that some servers may treat that as an unfair advantage and ban you for it, and that Cursor Landing and mods that center the mouse may not work correctly with them. Use them at your own risk.
+These inventories move your slots around the screen. Before the first one is taken, a question reminds you that some servers may treat that as an unfair advantage and ban you for it, and that Cursor Landing and mods that center the mouse may not work correctly with them. Use them at your own risk.
 
-The page shows your inventory in the middle and the style selector below it. A style applies as soon as you choose it.
+They are under **Shape**, each one drawn small, and your inventory in the middle takes the one you choose.
 
 | Style | Looks like | Recipe book |
 | --- | --- | --- |
@@ -309,7 +350,7 @@ The Visor draws only the outline of each slot, floating over the world. The **Op
 
 ### Hotbar
 
-The same page changes the hotbar on the HUD:
+**Hotbar** changes the one on the HUD, shown over the world you are in:
 
 - **Hotbar:** Vanilla, Visor (a curved row of floating slots), Ghost (plain outlines), Split or Vertical.
 - **Movement** (off by default): the hotbar leans and sways as you move, turn and fall.
@@ -329,23 +370,26 @@ After resource packs are reloaded, composed textures are invalidated and generat
 
 ## Player Visibility
 
-Open **Customization**, scroll to **Player Visibility**, and select **Configure**. It makes normally visible players easier to pick out while your inventory is open:
+Open **Players**. It makes normally visible players easier to pick out while your inventory is open:
 
 - **Player tint** blends the chosen color into visible player models, with its own intensity and distance.
 - **Silhouette glow** draws a soft glowing rim around each visible player's silhouette, with its own strength.
 - **Soft player pulse** adds a slow pulse to both; Reduce inventory visual motion turns it off.
 
-The page shows a live world view beside the inventory preview. The preview uses your current skin and equipment on a walking render without modifying the live entity.
+It shows the world you are in beside the inventory preview. The preview uses your current skin and equipment on a walking render without modifying the live entity.
 
 The effect runs only while the player inventory is open and only outside its panel. The tint and the glow both use the ordinary depth test: blocks hide them exactly like the body, and Minecraft's through-wall glowing outline is never used. Nothing is sent to the server. Dependent settings remain hidden while Player Visibility is disabled; **Visible-player depth intensity** appears only after Player Visibility is enabled.
 
-Profiles, Smart Highlighter, and the general Advanced Tools catalogue are not part of the current interface. Item Highlighter applies only explicit per-item rules selected by the user.
+## Crystal Tweaks
+
+From 1.21.11 to 26.3 the jar has [Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks) inside: end crystals that always wait for the server, with your colours, glow, flash and sounds, and a practice world. **Crystals**, in the column on the left, opens its own window. If you also keep it as a mod of its own, your copy runs.
 
 ## Saving and files
 
-Changes are saved when controls are used and when confirmation buttons close their screens. The main configuration file is:
+Every change is saved as you make it. The configuration files are:
 
     config/kohs_inventory_tweaks.json
+    config/herzium.json
 
 Before writing, the mod validates value ranges, item identifiers, file names, and coordinates. It writes a temporary JSON file first and then replaces the previous file atomically to reduce corruption risk.
 
@@ -355,13 +399,17 @@ To create a backup, copy the JSON file and this directory:
 
 ## Troubleshooting
 
-### The configuration menu does not open from the title screen
+### The new version does not show up
 
-This is intentional. Join a world or server so that a player and loaded resources are available.
+Take the older jars out of the `mods` folder: KoHs Inventory Tweaks 1.x and Herzium. Mod Menu says which version is running.
+
+### The inventory still waits for the tick
+
+Open **Speed** after opening your inventory a few times: the line under **Super Fast Inventory** says what it waited for. When you leave a world, the log has the count of all of them.
 
 ### The cursor stays vanilla in a chest
 
-Make sure the Chest switch is enabled and that you saved a position for the correct type: **×1** or **×2**.
+Under **Pointer**, choose that container below the picture and check that **Its own landing point** is on. The chest and the double chest have a point each.
 
 ### A custom background cannot be imported
 

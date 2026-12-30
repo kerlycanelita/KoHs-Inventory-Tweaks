@@ -1,0 +1,241 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+def targetMinecraft = project.minecraft_version.toString()
+// 26.4 and 26.4.1 (frost): drawing takes the graphics alone, Mth.clamp and DynamicTexture are gone and the OpenGL
+// state manager is an object. src/26.4 has the stand-ins and frostNames, below, points the shared sources at them.
+def frost = ['26.4', '26.4.1'].contains(targetMinecraft)
+def splitGui = frost || ['26.2', '26.3'].contains(targetMinecraft)
+def extractedHands = frost || targetMinecraft == '26.3'
+
+version = "${project.mod_version}+mc${targetMinecraft}"
+group = project.maven_group
+
+layout.buildDirectory = layout.projectDirectory.dir("../${targetMinecraft}/build")
+
+base {
+    archivesName = 'kohs-inventory-tweaks'
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        'kohs_inventory_tweaks' {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+def generatedClientSources = layout.buildDirectory.dir('generated/sources/herzium/client')
+
+def frostNames = { String line -> line
+        .replace('RenderPipelines.GUI_TEXTURED', 'net.minecraft.client.gui.GuiPipeline.TEXTURED')
+        .replace('import net.minecraft.client.renderer.RenderPipelines;', '')
+        .replaceAll(/(public|protected) void (extract\w+)\(GuiGraphicsExtractor (\w+), int (\w+), int (\w+), float (\w+)\) \{/,
+                '$1 void $2(GuiGraphicsExtractor $3) { int $4 = $3.mouseX(); int $5 = $3.mouseY(); float $6 = $3.partialTicks();')
+        .replaceAll(/\bsuper\.(extract\w+)\((\w+), \w+, \w+, \w+\);/, 'super.$1($2);')
+        .replaceAll(/extractPanorama\((\w+), \w+\)/, 'extractPanorama($1)')
+        .replace('isHoveredOrFocused()', 'isHighlighted()')
+        .replaceAll(/\b(\w+)\.visible = ([^;]+);/, '$1.setVisible($2);')
+        .replace('SimpleSoundInstance.forUI(', 'dev.zymekoh.herzium.compat.UiSound.forUI(')
+        .replaceAll(/SoundEvents\.(AMETHYST_BLOCK_RESONATE|AMETHYST_BLOCK_CHIME|RESPAWN_ANCHOR_CHARGE)/, 'dev.zymekoh.herzium.compat.UiSound.$1')
+        .replace('Mth.clamp(', 'dev.zymekoh.herzium.compat.Clamp.clamp(')
+        .replace('import net.minecraft.client.renderer.texture.DynamicTexture;', 'import dev.zymekoh.herzium.compat.LiveTexture;')
+        .replace('Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(', 'LiveTexture.register(id, new LiveTexture(') }
+
+tasks.register('generateHerzium26ClientSources', Sync) {
+    // Blocks fenced by herzium:26.2-drop-start / -end are removed for 26.2 and
+    // replaced by a file under src/26.2. A plain string swap cannot express
+    // "this whole hook moved to another class", which is what 26.2 did to
+    // Minecraft.setScreen.
+    def dropping = false
+    // Blocks fenced by herzium:26.3-drop-start / -end are removed for 26.3:
+    // it drops through MultiPlayerGameMode.dropItem, so the LocalPlayer.drop
+    // hook has no target there and would fail the mixin config at launch.
+    def dropping263 = false
+
+    from('../../src/client/java') {
+        if (extractedHands) {
+            exclude '**/ItemInHandRendererMixin.java'
+        }
+        filteringCharset = 'UTF-8'
+        filter { String line ->
+            String transformed = line
+            if (frost) {
+                transformed = frostNames(transformed)
+            }
+            if (transformed.contains('herzium:26.3-drop-start')) {
+                dropping263 = extractedHands
+                return null
+            }
+            if (transformed.contains('herzium:26.3-drop-end')) {
+                dropping263 = false
+                return null
+            }
+            if (dropping263) {
+                return null
+            }
+            if (!splitGui) {
+                return transformed
+            }
+            if (transformed.contains('herzium:26.2-drop-start')) {
+                dropping = true
+                return null
+            }
+            if (transformed.contains('herzium:26.2-drop-end')) {
+                dropping = false
+                return null
+            }
+            if (dropping) {
+                return null
+            }
+            if (transformed.contains('minecraft.getWindow().updateVsync(false);')) {
+                return null
+            }
+            return transformed
+                    // Mojang renamed the first-person hand submission entry point in 26.2.
+                    .replace('renderHandsWithItems', 'submitHandsWithItems')
+                    .replace('renderArmWithItem', 'submitArmWithItem')
+                    // Minecraft.handleKeybinds stopped reading keySocialInteractions in
+                    // 26.2: that key (with chat, command, advancements and toggleGui)
+                    // moved into Gui.handleKeybinds, which 26.2 calls BEFORE the hotbar
+                    // slot loop instead of after it. HotbarOrderMixin seals the finished
+                    // slot pass at that field read and declares require = 1, so on 26.2
+                    // the injection finds nothing and the whole mixin config fails at
+                    // launch. keyInventory is the same place in the new order: the first
+                    // screen-opening key handled after Inventory.setSelectedSlot, and it
+                    // appears exactly once in the method.
+                    .replace(
+                            'Lnet/minecraft/client/Options;keySocialInteractions:Lnet/minecraft/client/KeyMapping;',
+                            'Lnet/minecraft/client/Options;keyInventory:Lnet/minecraft/client/KeyMapping;')
+                    // The 26.1 HUD implementation moved from Gui into Hud in 26.2.
+                    .replace('import net.minecraft.client.gui.Gui;', 'import net.minecraft.client.gui.Hud;')
+                    .replace('Gui.class', 'Hud.class')
+                    .replace('this.minecraft.getOverlay()', 'this.minecraft.gui.overlay()')
+                    .replace('minecraft.getOverlay()', 'minecraft.gui.overlay()')
+                    .replace('this.minecraft.setOverlay(', 'this.minecraft.gui.setOverlay(')
+                    .replace('minecraft.setOverlay(', 'minecraft.gui.setOverlay(')
+                    .replace('this.minecraft.setScreen(', 'this.minecraft.gui.setScreen(')
+                    .replace('minecraft.setScreen(', 'minecraft.gui.setScreen(')
+                    .replace('this.minecraft.screen', 'this.minecraft.gui.screen()')
+                    .replace('minecraft.screen', 'minecraft.gui.screen()')
+        }
+    }
+
+    // Not filtered: in 26.2 Gui and Hud are different classes, and the filter
+    // above rewrites Gui to Hud for the HUD mixins. GuiScreenMixin wants the
+    // real Gui.
+    if (splitGui) {
+        from('src/26.2')
+    }
+    if (extractedHands) {
+        from('src/26.3') {
+            if (frost) {
+                filteringCharset = 'UTF-8'
+                filter { String line -> frostNames(line) }
+            }
+        }
+    }
+    if (frost) {
+        from('src/26.4')
+    }
+
+    into(generatedClientSources)
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['../../src/main/java']
+        resources.srcDirs = ['../../src/main/resources']
+    }
+    client {
+        java.srcDirs = [generatedClientSources]
+        resources.srcDirs = ['../../src/client/resources']
+    }
+}
+
+repositories {
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/releases/'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${targetMinecraft}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}") {
+        transitive = false
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', targetMinecraft
+    inputs.property 'java_version', 25
+    inputs.property 'modmenu_version', project.modmenu_version
+
+    filesMatching('fabric.mod.json') {
+        expand(
+                'version': project.version,
+                'minecraft_version': targetMinecraft,
+                'java_version': 25,
+                'modmenu_version': project.modmenu_version
+        )
+    }
+}
+
+tasks.named('processClientResources') {
+    filesMatching('herzium.client.mixins.json') {
+        filteringCharset = 'UTF-8'
+        filter { String line ->
+            splitGui && line.contains('"MinecraftMixin"')
+                    ? line + System.lineSeparator() + line.replace('MinecraftMixin', 'GuiScreenMixin')
+                    : line
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+tasks.named('compileClientJava') {
+    dependsOn tasks.named('generateHerzium26ClientSources')
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+tasks.named('sourcesJar') {
+    dependsOn tasks.named('generateHerzium26ClientSources')
+}
+
+jar {
+    from('../../LICENSE') {
+        rename { 'LICENSE_kohs_inventory_tweaks' }
+    }
+
+    manifest {
+        attributes(
+                'Implementation-Title': 'KoHs Inventory Tweaks',
+                'Implementation-Version': project.version,
+                'Implementation-Vendor': 'zymekoh',
+                'Minecraft-Version': targetMinecraft
+        )
+    }
+}
+
+// Herzium's name and icon, and Crystal Tweaks, inside the jar.
+ext.bundleTarget = targetMinecraft
+apply from: '../inventory.gradle'
+apply from: '../bundle.gradle'

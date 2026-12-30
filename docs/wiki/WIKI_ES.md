@@ -4,7 +4,7 @@
 
 # Wiki de KoHs Inventory Tweaks
 
-Esta guía corresponde a **KoHs Inventory Tweaks 1.4.x para Minecraft 26.3, 26.2, 26.1.2, 26.1.1, 26.1 y 1.21.11**. El mod es el sucesor de **KoHs Inv Cursor**.
+Esta guía corresponde a **KoHs Inventory Tweaks 2.0.x para Minecraft 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 y 1.21.11**. El mod es el sucesor de **KoHs Inv Cursor**, y desde la 2.0.0 lleva **Herzium** dentro.
 
 Desde el 26 de septiembre de 2026 el mod da soporte a Minecraft 1.21.11 y posteriores. Las versiones para 1.21.10 siguen disponibles en Modrinth como versiones archivadas, pero ya no reciben correcciones.
 
@@ -14,7 +14,8 @@ Desde el 26 de septiembre de 2026 el mod da soporte a Minecraft 1.21.11 y poster
 - [Abrir la configuración](#abrir-la-configuración)
 - [Interfaz principal](#interfaz-principal)
 - [Cursor Landing](#cursor-landing)
-- [Inventory Tweaks](#inventory-tweaks)
+- [Velocidad: Herzium y el inventario](#velocidad-herzium-y-el-inventario)
+- [El orden de la barra](#el-orden-de-la-barra)
 - [Customization](#customization)
 - [Fondos personalizados](#fondos-personalizados)
 - [GUI Scaler](#gui-scaler)
@@ -22,18 +23,21 @@ Desde el 26 de septiembre de 2026 el mod da soporte a Minecraft 1.21.11 y poster
 - [Next Gen KoHs Inventories](#next-gen-kohs-inventories)
 - [Resource packs](#resource-packs)
 - [Visibilidad de jugadores](#visibilidad-de-jugadores)
+- [Crystal Tweaks](#crystal-tweaks)
 - [Guardado y archivos](#guardado-y-archivos)
 - [Solución de problemas](#solución-de-problemas)
 
 ## Requisitos
 
-- Minecraft Java Edition 26.3, 26.2, 26.1.2, 26.1.1, 26.1 o 1.21.11.
-- Fabric Loader 0.19.3 o superior.
+- Minecraft Java Edition 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 o 1.21.11.
+- Fabric Loader 0.19.3 o superior; 0.20 o superior en la 26.4.
 - Fabric API correspondiente a la versión de Minecraft seleccionada.
 - Java 25 o superior para Minecraft 26.x; Java 21 o superior para Minecraft 1.21.11.
 - Mod Menu es opcional, pero recomendado para acceder a la configuración.
 
 El mod funciona del lado del cliente. Un servidor Vanilla no necesita instalarlo.
+
+Si tenías **Herzium** como mod aparte, quita su jar de la carpeta `mods`: ahora viene aquí dentro. Con los dos solo corre este, y se conservan los ajustes de ambos.
 
 La interfaz está en inglés, español y ruso, también en ruso prerreforma. La elige el idioma de Minecraft.
 
@@ -41,25 +45,36 @@ La interfaz está en inglés, español y ruso, también en ruso prerreforma. La 
 
 1. Entra a un mundo o servidor.
 2. Pulsa **Y**, la tecla predeterminada del menú de configuración.
-3. Puedes cambiarla desde la pantalla principal del mod o desde los controles de Minecraft.
+3. Puedes cambiarla en **Más** o desde los controles de Minecraft.
 
 También puedes abrir el menú desde **Mods → KoHs Inventory Tweaks → Configuración** si tienes Mod Menu instalado.
 
-La configuración no se abre desde el menú principal. En ese caso se muestra un aviso porque las previews necesitan el jugador, los modelos de objetos y los resource packs ya cargados.
+Desde el menú principal también se abre, con Mod Menu. Las partes que se dibujan con tus objetos o sobre el mundo (**Forma**, **Colores**, **Fondo**, **Objetos**, **Jugadores** y **Alrededor**) esperan a que estés en uno.
 
 ## Interfaz principal
 
-El inventario real del jugador aparece en el centro. Los grupos de funciones están separados en dos paneles desplazables:
+Tu propio inventario está en el centro y es el menú. Toca una parte y sus opciones salen a la derecha:
 
-- **Behavior:** Cursor Landing e Inventory Tweaks.
-- **Appearance:** Customization, Item Highlighter, GUI Scaler y Next Gen KoHs Inventories.
+| Toca | Abre |
+| --- | --- |
+| El marco o las casillas | **Colores** |
+| El mundo de alrededor | **Fondo** |
+| La esquina de abajo a la derecha | **Tamaño** |
+| Tu jugador | **Jugadores** |
+| La barra | **Barra** |
+| La cuadrícula de crafteo | **Velocidad** |
+| La armadura | **Objetos** |
+| El libro verde | **Velocidad**, en Ocultar libro de recetas |
 
-El selector inferior permite escoger la textura base:
+Las mismas partes, y las que no tienen un sitio en el inventario (**Puntero**, **Forma**, **Cristales**, **Alrededor**, **Más** y **KoHs**), están en la columna de la izquierda. También funciona al revés: con el puntero en una opción, se ilumina en el inventario el sitio del que trata.
 
-- **Applied:** utiliza la textura suministrada por los resource packs activos.
-- **Vanilla:** utiliza directamente la textura original incluida por Minecraft.
+- Cada cambio se ve y se guarda en el momento: no hay nada que guardar. Las flechas de arriba, o `Ctrl+Z` y `Ctrl+Y`, lo deshacen y lo rehacen.
+- Una pequeña runa junto a una opción dice que no está como venía. Tócala para devolverla, o **Restablecer** para devolver la parte entera.
+- Mantén pulsado el ojo de arriba para ver cómo se vería Vanilla.
+- Escribe en cualquier momento para buscar una opción por su nombre o por lo que hace.
+- Con el teclado: arriba y abajo recorren las opciones, izquierda y derecha las cambian, Intro las pulsa y Tab pasa a la parte siguiente.
 
-Los colores y fondos del mod se componen encima de la fuente elegida. Cambiar esta opción actualiza también las previews.
+Lo que hace cada opción se lee debajo de ella si hay sitio, y si no, en un lugar fijo del panel o al lado de la opción.
 
 ## Cursor Landing
 
@@ -67,48 +82,56 @@ Cursor Landing permite escoger el punto exacto donde aparecerá el cursor al abr
 
 ### Configurar una posición
 
-1. Abre **Cursor Landing**.
-2. Selecciona Inventory, Chest, Shulker Box, Ender Chest o Barrel.
-3. Para Chest, escoge **×1** o **×2** para diferenciar cofre simple y doble.
-4. Haz clic dentro de la preview en la posición deseada.
-5. Pulsa **Save & Exit**.
+1. Abre **Puntero**.
+2. Debajo de la imagen, elige el inventario, el cofre, el cofre doble, la caja de shulker, el cofre de Ender o el barril.
+3. Haz clic o arrastra en la imagen: la cruz va a donde la pongas. Mientras la sujetas, dos líneas cruzan la imagen entera para alinearla con las casillas.
 
 Las coordenadas se guardan de forma normalizada, por lo que se adaptan al tamaño de ventana y a la escala GUI.
 
 ### Activar o desactivar contenedores
 
-Chest, Shulker Box, Ender Chest y Barrel tienen interruptores independientes. Si uno está desactivado, ese contenedor conserva el cursor Vanilla aunque exista una posición guardada.
+Cada contenedor tiene su interruptor, **Punto propio**. Si está desactivado, ese contenedor conserva el cursor Vanilla aunque exista una posición guardada.
 
-**Reset All** elimina todas las posiciones y reactiva los contenedores. Si sales con `Esc` teniendo cambios pendientes, el mod muestra una advertencia antes de descartarlos.
+**Volver al centro** olvida el punto del que está en la imagen, y **Restablecer**, los de todos.
 
-## Inventory Tweaks
+## Velocidad: Herzium y el inventario
 
-La página tiene Inventario superrápido con su subopción, Center Mouse Fix, Salir con las teclas de movimiento, Inventario estable, Ocultar libro de recetas, Reducir el movimiento visual del inventario y la mascota. Cada una muestra solo su nombre; pasa el cursor por encima para leer qué hace. Algunos bugs de Minecraft se arreglan sin interruptor (ver Arreglos siempre activos).
+**Velocidad** es una mesa de crafteo. Sus ingredientes son los interruptores de este apartado, y lo que sale es Herzium: la barra y el inventario sin la espera. Apunta a un ingrediente y la mesa lo representa a cámara lenta, con Herzium y sin él. Pulsa ahí las teclas de tu barra y te dice cuántos milisegundos tardó cada una en llegar a la pantalla y cuántos habría tardado el tick de Minecraft.
 
-### Center Mouse Fix
+Minecraft da 20 ticks por segundo y lee tus teclas en ellos, así que lo que hace una tecla se ve hasta 50 ms después. Ninguno de estos interruptores adelanta un tick, y nada se envía antes de lo que lo enviaría Minecraft.
 
-Vanilla centra el puntero al abrir el inventario, pero GLFW puede devolverlo a una posición vieja, por ejemplo después de cambiar el tamaño de la ventana con el mouse capturado. Center Mouse Fix comprueba la posición una sola vez, justo después de que Minecraft libera el mouse, y la corrige solo si no está donde la apertura la pidió. Una posición de Cursor Landing tiene prioridad sobre el centro.
+### La barra
 
-Esa comprobación es la única vez que mueve el puntero. El movimiento que hagas mientras se abre la pantalla, como ir hacia un tótem, queda en tus manos, y nunca recentra mientras te mueves. Desde 1.3.0 hace lo mismo en cofres, Ender Chests, barriles, hornos y cualquier otro contenedor que abras desde el juego.
+| Interruptor | Qué hace |
+| --- | --- |
+| **Vista previa de la barra** | La barra, la mano y el nombre del objeto enseñan la tecla que pulsaste en el siguiente fotograma. Solo es dibujo: la casilla de verdad cambia en el tick. |
+| **Recuperar la vista previa** | Si la vista previa y el juego no coinciden alguna vez, la vista previa se detiene, y con esto vuelve a los tres segundos. |
+| **Vista previa del cambio de mano** | El cambio se dibuja al momento, no tu ping después. Si el servidor no lo ha confirmado en medio segundo, la pantalla vuelve a mostrar los objetos reales. |
+| **Sin bajada al equipar** | Los objetos aparecen en la mano al momento, sin bajar y subir. |
+| **También objetos de combate** | Lo mismo para espadas, hachas, mazas y los demás objetos de combate. Viene desactivado: esa animación es como Minecraft enseña que el ataque se recarga. |
+| **Primer golpe al cerrar** | Minecraft ignora el botón de atacar hasta un tick entero después de cerrar cualquier ventana, y lo sigue ignorando mientras lo mantengas. Ese golpe sale en el tick siguiente. |
+| **Indicador de ataque fluido** | Avanza cada fotograma dentro del tick, y nunca enseña más carga de la que tendría el golpe. |
+| **Rebote de la ranura** | El objeto de la casilla que eliges hace el pequeño rebote de un objeto que llega. |
 
 ### Inventario superrápido
 
-Al activarlo, la pulsación física de la tecla del inventario, o un botón del mouse reasignado, abre inmediatamente el `InventoryScreen` local en lugar de esperar al siguiente tick del cliente (hasta 50 ms). Consume solo el clic de inventario que Vanilla acaba de encolar, así el siguiente tick no abre una segunda pantalla.
+El inventario sale en el siguiente fotograma tras su tecla, o tras un botón del mouse asignado a él, y no en el tick siguiente. También en una pelea: con una tecla de la barra, un clic, un escudo levantado o un bloque a medio picar en el mismo tick, la ventana sale al momento y el tick hace después lo que tenía que hacer, en el orden de Minecraft.
 
-Sigue esperando al tick cuando abrir antes cambiaría lo que hace Vanilla:
+Sigue esperando al tick cuando abrir antes cambiaría lo que hace Minecraft:
 
-- hay pendiente una tecla que Vanilla atiende antes del inventario: slots de la hotbar, perspectiva, cámara suave, interacciones sociales y guardar/cargar hotbar (desde 26.1 también ocultar el HUD, y en 26.2 chat, comandos y logros);
-- hay un ataque o un uso de objeto pendiente, porque Vanilla los sigue ejecutando después de abrir;
-- hay un objeto en uso (escudo, arco, comida) o se está rompiendo un bloque, cosas que la apertura del tick termina;
-- la ventana no está activa, o hay varias pulsaciones de inventario en cola.
+- en el mismo instante se pulsó otra tecla que Minecraft atiende antes del inventario: perspectiva, cámara suave, interacciones sociales y las barras guardadas del Creativo (desde 26.1 también la que oculta el HUD, y desde 26.2 chat, comandos y logros);
+- en el mismo instante se pulsó la tecla de otro mod, o una que comparte la tecla del inventario;
+- la ventana no está activa.
 
-Un cambio a la mano secundaria, soltar o elegir bloque pendientes no la hacen esperar: Vanilla los descarta por sí mismo cuando el inventario se abre en ese tick. La línea bajo la opción indica el motivo cada vez que una apertura esperó.
+La línea bajo la opción dice el motivo cada vez que una apertura esperó, y el registro las cuenta al salir de un mundo.
 
-Solo la pantalla se adelanta. Vanilla abre el inventario dentro de un tick, y ese tick le dice al servidor que soltaste las teclas y dejaste de esprintar antes de que pueda llegar ningún clic. Por eso lo que haces en un inventario abierto antes de tiempo no se envía antes de tiempo: las teclas, los clics y la rueda hechos antes de que su tick haya corrido se guardan hasta que ese tick ha corrido y entonces se atienden en el mismo orden y con el mismo ritmo, sobre el slot que estaba bajo el cursor cuando los hiciste. El servidor recibe el orden de paquetes que envía un cliente Vanilla, y nunca un clic de contenedor de un jugador al que todavía ve esprintando o con una tecla de movimiento pulsada, que es lo que buscan las comprobaciones de inventario de los anti-cheat. Las versiones hasta la 1.2.0 enviaban esos clics al instante; actualiza a la 1.2.1 o posterior.
+Solo la pantalla se adelanta. Lo que haces en ella antes de que su tick haya corrido se guarda hasta que ha corrido, y entonces se atiende en el mismo orden y con el mismo ritmo, sobre la casilla que estaba bajo el puntero cuando lo hiciste. El servidor recibe el orden de paquetes de un cliente Vanilla, y nunca un clic de contenedor de un jugador al que todavía ve esprintando o con una tecla de movimiento pulsada.
 
-Los inventarios controlados por el servidor conservan su ruta Vanilla. Los tipos y el contenido de los paquetes, la validación de slots y los manejadores siguen siendo Vanilla.
+Los inventarios que controla el servidor siguen el camino de Minecraft. Mantener la tecla del inventario nunca lo abre y cierra una y otra vez.
 
-Dos comportamientos que antes eran opciones aparte están siempre activos: la apertura anticipada con un botón del mouse presionado y un cambio por pulsación, así mantener la tecla del inventario nunca lo abre y cierra una y otra vez. La búsqueda de recetas escribe con normalidad.
+### Los atajos, donde está el puntero
+
+F, 1-9, Q y Ctrl+Q actúan sobre la casilla que está bajo el puntero cuando las pulsas, en tu inventario y en todos los contenedores. Minecraft usa la del último fotograma, que tras un movimiento rápido es otra. Desde la 26.4 Minecraft lo hace solo y no hay interruptor.
 
 ### Salir con las teclas de movimiento
 
@@ -129,6 +152,8 @@ Desactivada por defecto. Quita el botón verde del libro de recetas y mantiene e
 Arreglan bugs de Minecraft y no tienen interruptor:
 
 - El doble clic ya no se queda pegado: un tercer clic rápido coloca la pila que recogió, colocar y hacer Mayús+clic mueve una sola pila, un arrastre empezado por un doble clic reparte los objetos y un doble clic soltado sobre otra ranura no recoge ahí.
+- Un arrastre rápido pasa por todas las casillas entre dos fotogramas, también con pocos fotogramas por segundo.
+- Un contenedor cerrado con sus últimos clics todavía en camino al servidor no deja objetos que no están.
 - Mantener F o un número sobre una ranura la intercambia una vez en lugar de ir y volver al ritmo de repetición del teclado. La tecla de soltar sigue repitiendo.
 - Las teclas de inventario y de soltar asignadas a botones del mouse cierran contenedores y sueltan objetos como sus teclas del teclado.
 - El jugador del inventario se mueve tan fluido como en el mundo.
@@ -140,9 +165,26 @@ Reduce el movimiento cosmético: el rebote de los botones de recetas, el regreso
 
 Antes de 1.0.12 esta opción se llamaba **Eliminar absolutamente todas las animaciones del inventario**; el valor guardado se conserva. No modifica la lógica del servidor, la propiedad de objetos ni las transacciones.
 
+### Medido
+
+- **Medidor de respuesta** enseña en la esquina de la pantalla cuánto tardó tu última tecla de la barra en llegar a la pantalla y al tick.
+- **Monitor de forma del tick** cuenta, en los paquetes que envía tu cliente y los cause el mod que los cause, lo que un servidor puede distinguir de Minecraft: un cambio de casilla después de un clic del mismo tick, la misma casilla dos veces seguidas y dos colocaciones en un tick. Las dos primeras tienen que quedarse en 0.
+
+## El orden de la barra
+
+En **Barra**, **Qué tecla gana**. En un mismo tick pueden llegar varias teclas de la barra, y solo puede ganar una casilla:
+
+| Orden | Qué casilla gana | 9 y luego 1 |
+| --- | --- | --- |
+| **La última** (de fábrica) | La que pulsaste la última | 1 |
+| **Vanilla** | La mayor | 9 |
+| **La menor** | La menor | 1 |
+
+Esto cambia la casilla de verdad, así que el servidor ve otra distinta de la que habría enviado Minecraft: respeta sus reglas, y elige **Vanilla** para quedarte con el orden de Minecraft. Con **La última**, cada clic sale además con el objeto de su propia tecla. Un clic puede esperar un tick; ninguno sale antes y ninguno se crea.
+
 ## Customization
 
-La preview se encuentra a la izquierda. Pulsa su selector para alternar entre:
+Los colores están en **Colores**, la imagen y la oscuridad en **Fondo**, y las pestañas, descripciones y botones en **Alrededor**. Las flechas de debajo de la imagen, o la rueda encima de ella, alternan entre:
 
 - Inventory.
 - Single Chest.
@@ -150,7 +192,7 @@ La preview se encuentra a la izquierda. Pulsa su selector para alternar entre:
 - Barrel.
 - Ender Chest.
 
-Todas las configuraciones están en la columna desplazable derecha y afectan al inventario y a los contenedores genéricos compatibles.
+Estos ajustes afectan al inventario y a los contenedores compatibles.
 
 ### Cambiar el marco del inventario
 
@@ -174,7 +216,7 @@ Esta capa modifica la apariencia del slot sin recolorear el modelo del objeto qu
 
 ### Pestañas, descripciones y botones
 
-Esta página lleva el aspecto del inventario a lo que lo rodea.
+**Alrededor** lleva el aspecto del inventario a lo que lo rodea.
 
 - **Pestañas:** **Igualar todo** da a las pestañas del creativo, las del libro de recetas, las barras de desplazamiento (con las flechas de página de Fabric) y los paneles de efectos el color y la imagen de fondo del inventario. **Igualar color** solo su color, **Propio** un color y una opacidad tuyos, y **Vanilla** las deja como están. Un interruptor por cada parte decide cuáles lo siguen.
 - **Descripciones de ítems** (activadas de serie): el fondo y el marco de las descripciones siguen a un inventario personalizado o a tus colores. Un ítem con un estilo de descripción propio lo conserva, y los colores del texto no cambian, porque distinguen rareza y encantamientos. **En todos los menús** las cambia también fuera de los contenedores.
@@ -210,14 +252,13 @@ El slider **Background opacity** controla solamente el fondo personalizado.
 
 ## GUI Scaler
 
-GUI Scaler modifica el inventario del jugador sin cambiar la escala GUI global de Minecraft ni la hotbar. Su pantalla **Affect Containers** puede aplicar la misma escala seleccionada a cofres simples, cofres dobles, Shulker Boxes, barriles y Ender Chests.
+GUI Scaler modifica el inventario del jugador sin cambiar la escala GUI global de Minecraft ni la hotbar. Puede aplicar la misma escala a cofres simples, cofres dobles, Shulker Boxes, barriles y Ender Chests.
 
-1. Abre **GUI Scaler**.
-2. Lee y acepta la advertencia. Puedes marcar **Do Not Show Again**.
-3. Activa el interruptor superior.
-4. Ajusta el slider entre **65 % y 315 %**. Una instalación nueva y Restablecer comienzan en **200 %**.
+1. Abre **Tamaño**. La imagen es tu ventana en pequeño, con el inventario tan grande en ella como se verá.
+2. Tira de la esquina del inventario, o usa el deslizador, entre **65 % y 315 %**. Una instalación nueva y Restablecer comienzan en **200 %**.
+3. **Verlo a tamaño real** lo enseña sobre el mundo con un deslizador al lado.
 
-En **Affect Containers** puedes previsualizar cada contenedor compatible. Con su interruptor desactivado, la preview permanece al 100 % Vanilla. Al activarlo, la preview y los contenedores reales usan la escala elegida. Esta opción viene activada por defecto en una instalación nueva y puede desactivarse en cualquier momento.
+**Usar escala del inventario en todos** da el mismo tamaño a los contenedores compatibles, y viene activado. Con **Perfiles de escala por contenedor** cada uno tiene el suyo: elígelo debajo de la imagen y tira de su esquina.
 
 El inventario, los slots, objetos, textos y modelo del jugador se escalan como una sola unidad. El máximo efectivo se reduce automáticamente si la ventana o el libro de recetas no tienen espacio suficiente.
 
@@ -227,10 +268,10 @@ Al desactivar el scaler principal, el inventario y los contenedores compatibles 
 
 ### Añadir un objeto
 
-1. Abre **Item Highlighter**.
-2. Usa el buscador del catálogo Vanilla.
-3. Haz clic en un objeto. Se añadirá al panel izquierdo usando su render activo.
-4. Haz clic en el objeto del panel izquierdo para abrir su editor.
+1. Abre **Objetos**.
+2. Toca un objeto de tu inventario: destaca al momento y sus colores salen al lado.
+3. Para uno que no lleves encima, abre **Todos los objetos del juego**, que tiene buscador.
+4. Toca un objeto de la lista para cambiar cómo destaca, o para que deje de hacerlo.
 
 Se pueden guardar hasta 256 objetos diferentes.
 
@@ -260,9 +301,9 @@ La detección usa el `hoveredSlot` calculado por Minecraft antes de renderizar l
 
 ## Next Gen KoHs Inventories
 
-Estos inventarios mueven tus slots por la pantalla. Antes de abrir la página, un aviso te recuerda que algunos servidores pueden considerarlo una ventaja injusta y banearte por ello, y que Cursor Landing y los mods que centran el ratón pueden no funcionar bien con ellos. Úsalos bajo tu responsabilidad.
+Estos inventarios mueven tus slots por la pantalla. Antes de tomar el primero, una pregunta te recuerda que algunos servidores pueden considerarlo una ventaja injusta y banearte por ello, y que Cursor Landing y los mods que centran el ratón pueden no funcionar bien con ellos. Úsalos bajo tu responsabilidad.
 
-La página muestra tu inventario en el centro y el selector de estilo debajo. El estilo se aplica en cuanto lo eliges.
+Están en **Forma**, cada uno dibujado en pequeño, y tu inventario del centro toma el que elijas.
 
 | Estilo | Cómo se ve | Libro de recetas |
 | --- | --- | --- |
@@ -301,7 +342,7 @@ El Visor dibuja solo el contorno de cada slot, flotando sobre el mundo. La **Opa
 
 ### Hotbar
 
-La misma página cambia la hotbar del HUD:
+**Barra** cambia la del HUD, que se ve sobre el mundo en el que estás:
 
 - **Hotbar:** Vanilla, Visor (una fila curva de slots flotantes), Fantasma (solo contornos), Partida o Vertical.
 - **Movimiento** (desactivado de serie): la hotbar se inclina y se balancea cuando te mueves, giras y caes.
@@ -321,24 +362,27 @@ Después de recargar resource packs, las texturas compuestas se invalidan y se g
 
 ## Visibilidad de jugadores
 
-Abre **Customization**, baja hasta **Visibilidad de jugadores** y selecciona **Configurar**. Hace más fáciles de distinguir a los jugadores que ya se ven normalmente mientras tu inventario está abierto:
+Abre **Jugadores**. Hace más fáciles de distinguir a los jugadores que ya se ven normalmente mientras tu inventario está abierto:
 
 - **Tinte del jugador** mezcla el color elegido con los modelos de los jugadores visibles, con su propia intensidad y distancia.
 - **Brillo de silueta** dibuja un borde luminoso suave alrededor de la silueta de cada jugador visible, con su propia intensidad.
 - **Pulso suave** añade un pulso lento a ambos; Reducir el movimiento visual del inventario lo apaga.
 
-La página muestra una vista del mundo en vivo junto a la vista previa del inventario. La vista previa usa tu skin y tu equipo actuales en un render caminando sin modificar la entidad real.
+Se ve el mundo en el que estás junto a la vista previa del inventario. La vista previa usa tu skin y tu equipo actuales en un render caminando sin modificar la entidad real.
 
 El efecto se ejecuta únicamente mientras el inventario del jugador está abierto y siempre fuera de su panel. El tinte y el brillo usan la prueba de profundidad normal: los bloques los ocultan igual que al cuerpo y nunca se usa el contorno de Minecraft visible a través de paredes. No se envía nada al servidor. Las opciones dependientes permanecen ocultas mientras Visibilidad de jugadores está desactivada; **Intensidad de profundidad del jugador** aparece solamente después de activarla.
 
-Perfiles, Resaltador inteligente y el catálogo general de Herramientas avanzadas ya no forman parte de la interfaz actual. Item Highlighter aplica solamente reglas explícitas elegidas por el usuario.
+## Crystal Tweaks
+
+De la 1.21.11 a la 26.3 el jar lleva dentro [Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks): cristales del End que siempre esperan al servidor, con tus colores, brillo, destello y sonidos, y un mundo de práctica. **Cristales**, en la columna de la izquierda, abre su propia ventana. Si además lo tienes como mod aparte, corre tu copia.
 
 ## Guardado y archivos
 
-Los cambios se guardan automáticamente al utilizar los controles y también al cerrar con los botones de confirmación. El archivo principal es:
+Cada cambio se guarda en el momento. Los archivos son:
 
 ```text
 config/kohs_inventory_tweaks.json
+config/herzium.json
 ```
 
 Antes de escribir, el mod valida rangos, IDs de objetos, nombres de archivo y coordenadas. El JSON se escribe primero en un temporal y después se reemplaza de forma atómica para reducir el riesgo de corrupción.
@@ -347,13 +391,17 @@ Para realizar una copia de seguridad, guarda el JSON y la carpeta `config/kohs_i
 
 ## Solución de problemas
 
-### La configuración no abre desde el menú principal
+### La versión nueva no aparece
 
-Es intencional. Entra a un mundo o servidor para que existan un jugador y recursos cargados.
+Quita los jars viejos de la carpeta `mods`: KoHs Inventory Tweaks 1.x y Herzium. Mod Menu dice qué versión está corriendo.
+
+### El inventario sigue esperando al tick
+
+Abre **Velocidad** después de abrir tu inventario unas cuantas veces: la línea bajo **Inventario superrápido** dice a qué esperó. Al salir de un mundo, el registro lleva la cuenta de todas.
 
 ### El cursor queda Vanilla en un cofre
 
-Comprueba que el interruptor Chest esté activado y que hayas guardado una posición para el tipo correcto: ×1 o ×2.
+En **Puntero**, elige ese contenedor debajo de la imagen y comprueba que **Punto propio** esté activado. El cofre y el cofre doble tienen un punto cada uno.
 
 ### El fondo no se importa
 

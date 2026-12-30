@@ -1,5 +1,83 @@
 # Changelog
 
+## 2.0.0 — Minecraft 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 and 1.21.11
+
+**Herzium is inside, and the settings are your own inventory.** Herzium was the KoHs mod for the hotbar. It is an add-on
+of this one now: one jar, one window, and every setting of the two is kept. The figures are from the stress lab (Minecraft
+26.2, the same test with and without the mod); the [audit](docs/audits/AUDIT-2.0.0-speed-of-light.md) has every version.
+
+If you had Herzium, take its jar out of the `mods` folder. With both there, only this one runs.
+
+### New: the settings
+
+- **Your inventory is the menu.** Touch a part of it and its options come out beside it: the slots open the colours, your
+  player the players, the hotbar the hotbar, the crafting grid the speed, a corner the size and the world around it the
+  background. Point at an option and its place lights up on the inventory.
+- **Set by hand.** Drag the cross to where the pointer should land, pull the corner of the inventory to the size you want,
+  touch an item to make it stand out.
+- **Nothing to save.** Every change is seen and written at once. Undo and redo (`Ctrl+Z`, `Ctrl+Y`) take it back, a rune
+  marks what is not as it came and returns it, and holding the eye shows Minecraft's own.
+- **Type to find an option**, by its name or by what it does. The whole window works from the keyboard, and the narrator
+  reads it.
+- **Speed is a crafting table** whose ingredients are the switches. Point at one and the table acts it out in slow motion,
+  with Herzium and without it. Press your hotbar keys there and it times them.
+- It opens from the title screen too; what needs a world to be shown waits for one.
+
+### New: Herzium, the hotbar
+
+- **Your key on the next frame.** The slot, the hand and the item's name no longer wait for the game tick:
+  5 ms from the key to the screen, against 30.
+- **The last key wins** when several arrive in one tick, instead of the highest slot, and each click goes with its own key.
+  Minecraft's order is one click away.
+- **An offhand swap is drawn at once**, items take the hand without the dip, and the attack indicator moves on every frame.
+
+### New: the inventory
+
+- **It opens at once in a fight too.** With a hotbar key, a click, a raised shield or a dig in the same tick, it used to
+  wait for that tick. Now the window comes on the next frame and the tick then does, in Minecraft's own order, what it had
+  to do: 7 ms from the key to the screen under fire, against 30.
+- **The first hit after a window counts.** Minecraft ignores the attack button from the moment a window closes until a whole
+  tick finds it up, and keeps ignoring it while you hold it. That hit now goes out on the next tick: 36 of 36 reached
+  the server, against 17 of 36.
+- **Ready before the first opening.** The pictures of your items are made one a frame after you join, and the window is drawn
+  once out of sight. The longest frame of the first opening went from 49 ms to 20.
+- **A quick drag goes over every slot.** At 20 frames a second, a stack dragged over nine slots in a tenth of a second filled
+  16 of 72; now 72 of 72.
+- **No ghost items after closing with ping.** Minecraft throws away the server's answers to your last clicks when the
+  container closes first. They now go where they belong: 0 of 30 containers ended wrong, against
+  5 of 24.
+
+### New: versions
+
+- **Minecraft 26.4 and 26.4.1.**
+- **Crystal Tweaks 2.8.0 comes in the jar** up to 26.3, with a door of its own in the window. If you also keep it apart,
+  your copy runs.
+- **Nothing Minecraft already does.** Center Mouse Fix has no switch from 26.3 on, and shortcuts where the pointer is have
+  none in 26.4: those versions do it by themselves. [What each one needs](docs/VANILLA-FIXES.md).
+- Both halves speak English, Spanish and Russian, with pre-reform Russian.
+
+### Fixed
+
+- **With OneConfig installed, the inventory never opened ahead of its tick.** OneConfig lists its own key combinations among
+  Minecraft's controls, only to have them seen there; one of them ends in the inventory key, and the mod took it for another
+  action to wait for. With a real folder of 32 mods, the inventory went from 33 ms to 10. A key only holds the opening back
+  now when Minecraft has a press of it waiting.
+- **Keys you let go of delay nothing.** In an inventory that had just opened, releasing the keys of the fight held back the
+  next thing you did in it, the key that closes it included, for up to a tenth of a second.
+- **Plain keys are not debug keys.** 1, 2, 3, 4 and D are also Minecraft's debug keys when F3 is held; pressed on their own in
+  the same frame as the inventory key, they made it wait.
+- **Another mod in charge of the mouse is seen on 26.x too**, and no longer switches everything off: only the landing point
+  you choose steps aside, and the issues list says for whom.
+- **Herzium's tick shape monitor** no longer warns when a hotbar key and a hit on a block land in the same tick, which is
+  Minecraft's own order, and from 26.1 it sees hits on players and crystals again.
+
+### Changed
+
+- The log says once what each part did, and when you leave a world, how many openings came ahead of their tick and why the
+  others waited.
+
+Removed: the old menu, its pages and the warnings that only described an option.
+
 ## 1.4.0 — Minecraft 26.3, 26.2, 26.1.2, 26.1.1, 26.1 and 1.21.11
 
 New languages: **Russian**, and pre-reform Russian written from it.

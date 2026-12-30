@@ -69,15 +69,12 @@ the next frame.
 ## Re-checking a tree
 
 ```bash
-python tools/verify-all-versions.py
+tools/build-versions.sh 26.2
+tools/check-hooks.sh 26.2
 ```
 
-That sweep runs `tools/verify-mixin-targets.py` against the root tree and every
-directory under `versions/`. For a single tree:
-
-```bash
-python tools/verify-mixin-targets.py --source-root versions/kohs-inventory-tweaks-26.2
-```
+With no version named, both go over the eight. The check runs `inventory/tools/verify-mixin-targets.py` on the hooks of the
+inventory and on Herzium's.
 
 The verifier proves, against the exact Minecraft jar Loom compiled the tree
 against, that every `@Mixin` target class exists, every injected method,

@@ -9,13 +9,10 @@ run/
 logs/
 crash-reports/
 
-# Maintained version targets only; anything else under versions/ stays local
-versions/*
-!versions/kohs-inventory-tweaks-1.21.11/
-!versions/kohs-inventory-tweaks-26.1/
-!versions/kohs-inventory-tweaks-26.1.1/
-!versions/kohs-inventory-tweaks-26.2/
-!versions/kohs-inventory-tweaks-26.3/
+# The builds of each version, and the copies of the inventory that inventory/port.py writes for them
+version/1.*/
+version/2*/
+inventory/ported/
 builds/
 modrinth/
 scripts/

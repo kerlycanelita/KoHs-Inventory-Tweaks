@@ -1,89 +1,84 @@
-<p align="center">
-  <a href="https://github.com/kerlycanelita/KoHs-Inventory-Tweaks"><img alt="GitHub repository" src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github"></a>
-  <a href="https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/issues"><img alt="Report an issue" src="https://img.shields.io/badge/Issues-Report_a_bug-c93c7a?style=for-the-badge&logo=githubissues&logoColor=white"></a>
-  <a href="https://discord.gg/9t2VxEF7UU"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join_us-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
-  <a href="https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/blob/main/docs/wiki/WIKI.md"><img alt="Wiki" src="https://img.shields.io/badge/%F0%9F%93%96-Wiki-7c3aed?style=for-the-badge"></a>
-</p>
+<!-- Modrinth summary: Fast, precise and fully customizable: where the pointer lands, how large your inventory is, its colours and its shape. With Herzium inside, your hotbar and your inventory answer on the next frame. -->
+<p align="center"> <img src="https://cdn.modrinth.com/data/CjgeYNJu/23115d325489a95de24b79b2054a8125e3a14c1e.png" alt="KoHs Inventory Tweaks icon" width="200"> </p> <p align="center"> <a href="https://discord.gg/9t2VxEF7UU"><img src="https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a> <a href="https://buymeacoffee.com/zymekohh"><img src="https://img.shields.io/badge/Buy_me_a-coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a> <a href="https://github.com/kerlycanelita/KoHs-Inventory-Tweaks"><img src="https://img.shields.io/badge/GitHub-Source-6f2cff?style=for-the-badge&logo=github" alt="GitHub"></a> <a href="https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/issues"><img src="https://img.shields.io/badge/Report-Issues-a855f7?style=for-the-badge&logo=githubissues" alt="Issues"></a> <a href="https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/blob/main/docs/wiki/WIKI.md"><img src="https://img.shields.io/badge/Read-Wiki-7c3aed?style=for-the-badge" alt="Wiki"></a> </p>
 
-![KoHs Inventory Tweaks main configuration menu](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/main-menu.png)
+{{card:rules}}
 
+Where the pointer lands, how large your inventory is, how it looks and where its slots are: you decide. KoHs Inventory Tweaks is client-side, and it never aims, clicks or moves an item for you.
 
-> **Support update (September 2026):** KoHs Inventory Tweaks now supports **Minecraft 1.21.11 and later**. The 1.21.10 builds stay downloadable as archived versions but no longer receive fixes or new features.
+From 2.0.0 **Herzium** comes inside: the part that stops your hotbar and your inventory from waiting. One jar, one window.
 
-## Your inventory, your rules
+{{card:menu}}
 
-**KoHs Inventory Tweaks** is the client-side successor to **KoHs Inv Cursor**, maintained for Minecraft 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, and 26.3. It gives you precise cursor placement, faster and more reliable inventory input, visual customization, item highlighting, and an inventory-only GUI scaler—all through a responsive purple configuration menu, with a little cat to keep you company.
+Open the settings and you are looking at your own inventory: touch a part of it to change that part, or start typing to search. Every change is seen and saved as you make it, with undo and redo. Hold the eye and you see Minecraft's own.
 
-The mod keeps normal Minecraft inventory rules. It does not require installation on the server and does not add automated item transfers or custom inventory packets.
+{{card:looks}}
 
-## New in 1.4.0
+- Twelve shapes for the inventory, one you arrange slot by slot, and four styles for the hotbar. *Some servers may not allow the shapes: the page says so.*
+- Your colours in every container, your own picture, GIF or video behind it, and its size at any interface scale. Tabs, tooltips and buttons can follow it.
+- Items that stand out, and players seen through the dark of the menu. Walls still hide them.
 
-- **Next Gen KoHs Inventories** — 13 layouts that move your slots around the middle of the screen: Broken, Visor, Vertical, Compact, Ring, Honeycomb, Fan, Hotbar Up, Mirror, Flipped, Wide, Side Hotbar, and Custom, where you drag the hotbar, every slot, your player and your effects wherever you like. Each one has its own Creative version. Behind a warning: some servers may not allow moved slots.
-- **Your look, everywhere** — creative tabs, recipe book tabs, scrollbars, effect panels and item tooltips follow your customized inventory. Minecraft's own buttons can too.
-- **Hotbar styles** — Visor, Ghost, Split or Vertical, with optional movement as you walk and fall, and reactions to totems, hearts and hits.
-- **Russian** — and pre-reform Russian.
-- **Minecraft 26.3**, which moved from GLFW to SDL.
+{{card:pointer}}
 
-## Features
+The pointer starts in the middle, or where you choose for each container. A number, F or Q act on the slot that is under it when you press. Minecraft uses the one of the last frame, and after a fast movement that is another one.
 
-- **Cursor Landing** — choose where the cursor appears in your inventory, single or double chests, Ender Chests, and barrels. Every container can be individually disabled to keep its Vanilla behavior.
-- **Center Mouse Fix** — places the cursor in a single move right as Minecraft releases the mouse, before your inventory or any container exists. A hand already moving toward a totem or any item is never pulled back.
-- **Super Fast Inventory** — shows the local inventory up to one tick (50 ms) sooner, and waits only when Vanilla would still run something first, such as a pending attack or an item in use. Only the screen is early: what you do in it is handled once that tick has run, in the order a Vanilla client sends.
-- **Shortcuts follow the pointer** — under Super Fast Inventory: F, 1-9, Q and Ctrl+Q act on the slot under your pointer the moment you press them, even right after a fast flick, in your inventory and every Vanilla container.
-- **Steady inventory** — with ping, the slots your clicks just changed keep showing those clicks until the server answers them all; everything else shows the server's word at once. Nothing you send changes.
-- **Hide recipe book** and **Leave with movement keys** — optional: no recipe book button, and movement keys that close a container.
-- **Customization** — recolor inventory and slot frames, control opacity and world backdrop darkness, or use a cropped image, GIF, or short video background. Tabs, tooltips and buttons can follow it.
-- **Resource-pack aware** — choose the active resource-pack inventory texture or the Vanilla base, then apply KoHs customization above it.
-- **Item Highlighter** — search Vanilla items and configure slot colors, borders, hotbar highlighting, and dynamic hover highlighting.
-- **GUI Scaler** — resize only the player inventory, including its slots, text, items, and character model. Pixel-perfect scale keeps every slot even and sharp.
-- **Next Gen KoHs Inventories** — 13 inventory layouts, each with a Creative version, and a Custom layout you arrange yourself. Hotbar styles with optional movement and reactions.
-- **Player Visibility** — tint and a glowing silhouette for the players you can already see while your inventory is open. Blocks hide both: nothing shows through walls.
-- **Zymekoh mascot** — it breathes, blinks, follows your pointer and reacts to your switches. It only eats Totems of Undying, pulled by magic from your inventory preview: your real inventory is never touched. Five make it round and heavy for ten minutes. Turn it off on the Inventory Tweaks page or hide it from its menu.
-- **The interface** — dark violet glass, animated icons that no graphics or particle setting stills, controls that never shift under your pointer, hover explanations, and pages that fit at GUI scale 2, 3 and 4.
-- **English, Spanish and Russian** — every supported Spanish locale uses the Spanish interface, and pre-reform Russian has its own; other languages fall back to English.
+Always on, with no switch: a quick drag goes over every slot, a double click takes only what it should, a held key swaps once, and a chest closed with ping leaves no ghost items.
 
-## A closer look
+{{card:speed}}
 
-### Inventory Tweaks
+This is Herzium. What you press shows on the next frame instead of on the next tick. The same test on Minecraft 26.2, with and without the mod, with a hand that presses at any point of a tick:
 
-![Inventory Tweaks: Super Fast Inventory with Shortcuts follow the pointer, Center Mouse Fix, Reduce inventory visual motion and the Zymekoh mascot](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/inventory-tweaks.png)
+| | Minecraft | With the mod |
+|---|---:|---:|
+| Hotbar key to the screen | 30 ms | **5 ms** |
+| Inventory key to the screen | 35 ms | **9 ms** |
+| The same in a fight, with keys and clicks around it | 30 ms | **7 ms** |
+| Longest frame of the first opening of a game | 49 ms | **20 ms** |
+| First hit after closing the inventory | 17 of 36 | **36 of 36** |
+| A number key lands on the slot under the pointer | 7 of 50 | **50 of 50** |
+| Slots filled by a quick drag at 20 FPS | 16 of 72 | **72 of 72** |
 
-### The Zymekoh mascot
+*One PC, a Ryzen 7 with a laptop's graphics, about 140 FPS. The more frames you have, the sooner you see it. In the other versions the hotbar takes 4 to 6 ms and the inventory 6 to 8. [Every figure](https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/blob/main/docs/audits/AUDIT-2.0.0-speed-of-light.md).*
 
-![The mascot after a few pets, with its hint](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/mascot.png)
+{{card:open}}
 
-![A Totem of Undying pulled by magic from the inventory preview](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/mascot-feed.png)
+The inventory comes on the next frame, also with a hotbar key, a click, a raised shield or a dig in the same instant. What you do in it waits for its tick, so the server hears of it when it always would. The pictures of your items are made ahead: your first opening of the day no longer stops the game.
 
-![The mascot's menu: Feed, size, personality, sounds and hide](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/mascot-menu.png)
+{{card:hotbar}}
 
-### KoHs tab
+Minecraft reads your hotbar keys twenty times a second and shows what they did after that. Here you see it on the next frame: the slot, the item in your hand and its name. The real slot still changes when Minecraft changes it, so nothing is sent sooner.
 
-![The KoHs tab: Zymekoh, her skills and links to Discord, the KoHs Mod Suite site, Modrinth and Buy me a coffee](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/kohs-tab.png)
+- An offhand swap is drawn at once instead of one ping later. If the server says no, it goes back.
+- Items take your hand without the dip. Weapons keep Minecraft's animation unless you turn **Combat items too** on.
+- The attack indicator moves on every frame.
 
-![Zymekoh gets cross when the cat is brought to her face](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/kohs-tab-cross.png)
+{{card:order}}
 
-### Cursor Landing
+Press two keys in the same instant and Minecraft keeps the highest slot, whichever you pressed last. Here the last one wins, and in a fast burst each click goes with the key pressed before it. Minecraft's own order is one click away, and so is the lowest slot.
 
-![Cursor Landing configuration](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/cursor-landing.png)
+{{card:hit}}
 
-### Inventory appearance
+After any window closes, Minecraft ignores your attack button for a whole tick, and keeps ignoring it while you hold it. That is the hit you lose after moving a totem. Here it goes out on the next tick.
 
-![Inventory customization](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/customization.png)
+{{card:inside}}
 
-### Item Highlighter
+**[Crystal Tweaks](https://modrinth.com/mod/kohs-crystal-tweaks)** comes in the jar too, from 1.21.11 to 26.3, with its own door in the window: end crystals that always wait for the server, with your colours, glow and sounds, and a practice world. If you also keep it apart, your copy runs.
 
-![Item Highlighter](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/item-highlighter.png)
+{{card:tested}}
 
-### Inventory-only GUI Scaler
+Every version goes through a lab made for this: hundreds of openings at any moment of a tick in the middle of a fight, and every container with 280 ms of ping. Some go further: thousands of random clicks all over the settings, deaths, portals, a computer with two processors, and real mods folders with up to 63 more mods. After each one, your inventory and the server's have to be the same, no key may stay pressed and nothing may be sent that Minecraft would not send.
 
-![GUI Scaler with Pixel-perfect scale](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/gui-scaler.png)
+Where Minecraft already does something by itself, that version does not have it. [What each version needs](https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/blob/main/docs/VANILLA-FIXES.md).
 
-### Player Visibility
+{{card:versions}}
 
-![Player Visibility with the silhouette glow preview](https://raw.githubusercontent.com/kerlycanelita/KoHs-Inventory-Tweaks/v1.2.0/docs/media/player-visibility.png)
+Minecraft **1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1**. Java 21 on 1.21.11 and Java 25 on 26.x. It needs [Fabric API](https://modrinth.com/mod/fabric-api) and Fabric Loader 0.19.3 (0.20 on 26.4). Open the settings with **Y** or from [Mod Menu](https://modrinth.com/mod/modmenu).
 
-## Changelog
+- If you had **Herzium**, take its jar out of your mods folder: it is in here now. With both there, only this one runs. Your settings stay.
+- The builds for 1.21.10 stay downloadable, without more fixes.
+- In English, Spanish and Russian.
 
-Every change, version by version: [CHANGELOG.md on GitHub](https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/blob/main/CHANGELOG.md)
+{{card:thanks}}
 
-For complete instructions, media limits, troubleshooting, and configuration backups, read the [KoHs Inventory Tweaks Wiki](https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/blob/main/docs/wiki/WIKI.md).
+Tell Zymekoh on [Discord](https://discord.gg/9t2VxEF7UU), with a clip and your list of mods, or [write it here](https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/issues).
+
+[Changelog](https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/blob/main/CHANGELOG.md) · [KoHs Mod Suite](https://kerlycanelita.github.io/KoHs-Mod-Suite/) · Made by **Zymekoh** (a.k.a. Kohzemyora) · MIT

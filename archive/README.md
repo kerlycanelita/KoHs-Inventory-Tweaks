@@ -18,10 +18,5 @@ here unchanged, so nothing was deleted and their history is intact.
 
 The 1.21.10 releases stay downloadable from Modrinth as archived versions.
 
-`tools/verify-all-versions.py` only walks `versions/`, so these trees are no
-longer part of the mixin sweep. To check one anyway:
-
-    python tools/verify-mixin-targets.py --source-root archive/versions/kohs-inventory-tweaks-1.21.10
-
-To bring a target back, move its directory back with `git mv` and restore its
-whitelist line in `.gitignore`.
+These trees keep the layout of 1.x, and nothing builds or checks them any more. The tools they were made with, and the trees
+of the supported versions as they were then, are in the history: the tag `v1.4.0` is the last commit with that layout.

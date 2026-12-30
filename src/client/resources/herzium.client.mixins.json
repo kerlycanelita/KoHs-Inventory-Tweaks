@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "dev.zymekoh.herzium.mixin",
+  "plugin": "dev.zymekoh.herzium.mixin.HerziumMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "GuiMixin",
+    "HotbarOrderMixin",
+    "HotbarVisualMixin",
+    "ItemInHandRendererMixin",
+    "KeyMappingAccessor",
+    "KeyMappingMixin",
+    "KeybindPassAccessor",
+    "MinecraftHotbarConfirmationMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "MultiPlayerGameModeInvoker",
+    "PacketShapeMixin",
+    "TitleScreenMixin",
+    "compat.ExordiumBufferInstanceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

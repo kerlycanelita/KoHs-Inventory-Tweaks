@@ -1,0 +1,55 @@
+// The inventory, from inventory/, compiled into the same jar as Herzium's code (src/): its code, its mixins, its
+// pictures and its texts. 26.1, 26.1.1 and 26.1.2 take the shared tree as it is; the others the copy inventory/port.py writes for
+// them. Applied by the three builds (the root one, version/ and version/official26) with targetMinecraft in
+// ext.bundleTarget.
+
+def repo = projectDir
+while (!new File(repo, 'CHANGELOG.md').exists()) {
+    repo = repo.parentFile
+}
+def target = ext.bundleTarget.toString()
+// Fabric API runs this half; each version compiles against one that is out for it.
+def fabricApi = [
+        '1.21.11': '0.141.6+1.21.11', '26.1': '0.145.1+26.1', '26.1.1': '0.145.4+26.1.1', '26.1.2': '0.155.2+26.1.2',
+        '26.2'   : '0.157.0+26.2', '26.3': '0.161.0+26.3', '26.4': '0.169.3+26.4', '26.4.1': '0.170.1+26.4.1'
+][target]
+if (fabricApi == null) {
+    throw new GradleException("KoHs Inventory Tweaks 2 is for Minecraft 1.21.11 to 26.4.1, not ${target}.")
+}
+
+def home = new File(repo, 'inventory')
+def mixins = 'kohs_inventory_tweaks.client.mixins.json'
+def shared = ['26.1', '26.1.1', '26.1.2'].contains(target)
+def ported = new File(home, "ported/${target == '26.4.1' ? '26.4' : target}")
+def tree = shared ? new File(home, 'src/client/java') : new File(ported, 'java')
+if (!tree.isDirectory()) {
+    throw new GradleException("${tree} is missing: run python inventory/port.py")
+}
+
+sourceSets.client.java.srcDir tree
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    def remapped = target.startsWith('1.21')
+    add(remapped ? 'modImplementation' : 'implementation', "net.fabricmc.fabric-api:fabric-api:${fabricApi}")
+    // MP4 and MOV pictures behind the inventory.
+    include implementation('org.jcodec:jcodec:0.2.5')
+    include implementation('org.jcodec:jcodec-javase:0.2.5')
+}
+
+tasks.named('processResources') {
+    from(new File(home, 'src/main/resources')) {
+        exclude mixins
+    }
+    from(shared ? new File(home, "src/main/resources/${mixins}") : new File(ported, mixins))
+    // One Spanish for every country, as the texts are written.
+    ['es_ar', 'es_cl', 'es_ec', 'es_mx', 'es_uy', 'es_ve'].each { country ->
+        from(new File(home, 'src/main/resources/assets/kohs_inventory_tweaks/lang/es_es.json')) {
+            into 'assets/kohs_inventory_tweaks/lang'
+            rename { "${country}.json" }
+        }
+    }
+}

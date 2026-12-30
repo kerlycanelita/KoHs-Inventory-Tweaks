@@ -3,34 +3,42 @@
   "id": "kohs_inventory_tweaks",
   "version": "${version}",
   "name": "KoHs Inventory Tweaks",
-  "description": "Successor to KoHs Inv Cursor. Client-side inventory control for deterministic cursor landing, guarded fast input, GUI scaling, resource-pack-aware customization, and per-item highlighting.",
-  "authors": ["zymekoh"],
-  "license": "MIT",
+  "description": "Your inventory, your rules: where the pointer lands, how large it is, how it looks and where its slots are. With Herzium inside it opens on the key, and your hotbar shows what you press on the next frame.",
+  "authors": [
+    "zymekoh"
+  ],
   "icon": "assets/kohs_inventory_tweaks/icon.png",
+  "license": "MIT",
   "contact": {
-    "homepage": "https://github.com/kerlycanelita/KoHs-Inventory-Tweaks",
+    "homepage": "https://modrinth.com/mod/kohs-inv-cursor",
     "sources": "https://github.com/kerlycanelita/KoHs-Inventory-Tweaks",
     "issues": "https://github.com/kerlycanelita/KoHs-Inventory-Tweaks/issues"
   },
   "environment": "client",
   "entrypoints": {
     "client": [
+      "dev.zymekoh.herzium.HerziumClient",
       "dev.zymekoh.kohsinventorytweaks.KoHsInventoryTweaksClient"
     ],
-    "modmenu": [
-      "dev.zymekoh.kohsinventorytweaks.integration.ModMenuIntegration"
-    ]
+    "modmenu": ["dev.zymekoh.herzium.compat.ModMenuIntegration"]
   },
   "mixins": [
+    {
+      "config": "herzium.client.mixins.json",
+      "environment": "client"
+    },
     {
       "config": "kohs_inventory_tweaks.client.mixins.json",
       "environment": "client"
     }
   ],
+  "provides": [
+    "herzium"
+  ],
   "depends": {
     "fabricloader": ">=0.19.3",
-    "minecraft": "26.1.2",
-    "java": ">=25",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}",
     "fabric-api": "*"
   },
   "suggests": {

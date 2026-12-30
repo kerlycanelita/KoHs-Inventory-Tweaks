@@ -1,0 +1,6 @@
+# The same bytes on every checkout: the texts go inside the jar as they are.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.webp binary
+*.jar binary
