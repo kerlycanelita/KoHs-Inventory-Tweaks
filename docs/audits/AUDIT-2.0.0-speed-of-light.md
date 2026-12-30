@@ -167,11 +167,16 @@ them. The three were fixed and everything was run again from the start.
 - Every text resolved in the ten language files, and the whole window walked through at three interface sizes, in English
   and in Spanish, looking for words that do not fit.
 
-## 26.3 closes by itself now and then
+## The lab closed 26.3 and 26.4 by itself
 
-On this PC, Minecraft 26.3 sometimes ends with 0xC0000005 as it enters a world, with no Java error behind it.
-It does so without the mod too: of nine starts on Vulkan, in turns, 2 of 5 with it and 2 of 4 without it ended like that. A
-new start gets in.
+In the nights of the lab, Minecraft 26.3 often ended with 0xC0000005 as it entered a world, with nothing in its log, and 26.4 did
+it a few times. The game did so without the mod too: on 26.3, 21 of 36 starts with it and 11 of 16 without it; on 26.4, 5 of 38 and
+1 of 21. A run that closed was played again, or its cell is empty: no figure above comes from one.
+
+It was the lab. From 26.3 Minecraft compiles its shaders in worker threads, and its launcher gives Java
+`-XX:StackShadowPages=32` for that. The lab opened the game without it, and a start that was watched ended inside that compiler
+(`shaderc.dll`). With the argument, 18 starts of 26.3 in a row got in, half of them without the mod. Minecraft's launcher and the Modrinth App
+pass it, so this does not happen when you play.
 
 ## Not tested
 
